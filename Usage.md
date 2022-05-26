@@ -23,6 +23,13 @@ The `server` and `sitecode` arguments **must** be supplied, except when running 
 ### Local client information
 Get the primary Management Point and Site Code for the local host
 
- &nbsp; &nbsp;`SharpSCCM.exe local clientinfo`
+ &nbsp; &nbsp;`SharpSCCM.exe local siteinfo`
 
+Query the local system root/ccm WMI repository for the system's unique identifier (SmsId)
+
+ &nbsp; &nbsp;`SharpSCCM.exe local class-instances CCM_Client
+
+
+
+### 
 
