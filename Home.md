@@ -1,0 +1,22 @@
+# Introduction
+SharpSCCM is a post-exploitation tool designed to leverage Microsoft Endpoint Configuration Manager (a.k.a. ConfigMgr, formerly SCCM) for lateral movement without requiring access to the SCCM administration console GUI. 
+
+# Features
+- User hunting and lateral movement functions ported from [PowerSCCM](https://enigma0x3.net/2016/02/29/offensive-operations-with-powersccm/)
+- Functionality to abuse newly discovered attack primitives for [coercing NTLM authentication](https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a) in SCCM sites where automatic site assignment and site-wide client push installation is enabled.
+
+This tool can be used to demonstrate the impact of configuring SCCM without the [recommended security settings](https://docs.microsoft.com/en-us/mem/configmgr/core/clients/deploy/plan/security-and-privacy-for-clients).
+
+SharpSCCM works from any Windows machine running the SCCM client software and leverages Windows Management Instrumentation (WMI) and the ConfigMgr Client Messaging SDK to communicate with SCCM management points.
+
+# Research
+Research is ongoing to add SharpSCCM features to:
+- pull cleartext Network Access Account credentials from SCCM using a low-privileged account on any client machine
+- execute SharpSCCM actions in environments that require PKI certificates
+- escalate privileges from local administrator on site servers to SCCM Full Administrator
+
+If you're interested in collaborating, please hit me up on Twitter ([@_Mayyhem](https://twitter.com/_Mayyhem))!
+
+
+
+
