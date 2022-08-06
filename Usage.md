@@ -44,7 +44,7 @@ Name: SMS:PS1
 -----------------------------------  
 ```
 
-[Credential Gathering](https://github.com/Mayyhem/SharpSCCM/wiki/Credential-Gathering)
+### [Credential Gathering](https://github.com/Mayyhem/SharpSCCM/wiki/Credential-Gathering)
 
-[Lateral Movement](https://github.com/Mayyhem/SharpSCCM/wiki/Lateral-Movement)
+### [Lateral Movement](https://github.com/Mayyhem/SharpSCCM/wiki/Lateral-Movement)
 
