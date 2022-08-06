@@ -13,5 +13,5 @@ Dump NAA via WMI and decrypt with DPAPI master key
 
  &nbsp; &nbsp;`SharpSCCM.exe <server> <sitecode> local naa wmi`
 
-### Output
+### Example Output
 
