@@ -42,6 +42,7 @@ Name: SMS:PS1
 
 ### Lateral Movement
 Coerce NTLM authentication from the SCCM site client push installation and management point machine account to the specified target
+
 Requirements:
 - Medium integrity context (i.e., any user account) on a Windows SCCM client
 
@@ -71,6 +72,7 @@ PS C:\Users\cave.johnson.APERTURE\SharpSCCM\bin\x64\Release> .\SharpSCCM.exe atl
 ```
 
 Request NTLM authentication from the logged on user or machine account for an SCCM client
+
 Requirements:
 - SCCM Full Administrator context
 
