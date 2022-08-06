@@ -92,3 +92,36 @@ PS C:\Users\cave.johnson.APERTURE\SharpSCCM\bin\x64\Release> .\SharpSCCM.exe atl
 <...snip...>
 [+] Sending DDR from GUID:19B65F3B-AAD8-41C1-B4BE-E6917FA0B8BE to MP_DdrEndpoint endpoint on atlas:ps1 and requesting client installation on 192.168.57.130
 ```
+
+# get primary-user
+
+### Description
+When enabled, automatic User Device Affinity identifies a user’s device(s) as any computer they used for > 48 hours 30-day period by default. SCCM admins can also import user devices manually. This command displays the device(s) where a specified user has User Device Affinity (e.g., their workstation).
+
+### Requirements
+
+### Example Usage
+
+Get the list of devices where `<username>` is a primary user
+
+ &nbsp; &nbsp;`SharpSCCM.exe <server> <sitecode> get primary-user -u <username>`
+
+### Example Output
+```
+.\SharpSCCM.exe atlas ps1 get primary-user -u chell
+[+] Connecting to \\atlas\root\SMS\site_ps1
+[+] Executing WQL query: SELECT * FROM SMS_UserMachineRelationship WHERE UniqueUserName LIKE '%chell%'
+-----------------------------------
+SMS_UserMachineRelationship
+-----------------------------------
+CreationTime: 20220528005101.523000+000
+IsActive: True
+RelationshipResourceID: 25165825
+ResourceClientType: 1
+ResourceID: 16777227
+ResourceName: GLADOS
+Sources: 2
+Types: 1
+UniqueUserName: aperture\chell
+-----------------------------------
+```
