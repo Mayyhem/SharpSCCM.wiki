@@ -27,10 +27,11 @@ Get the primary Management Point and Site Code for the local host (needed to run
 Requirements:
 - Medium integrity context (i.e., any user account) on a Windows SCCM client
 
-Usage:
+Example Usage:
+
  &nbsp; &nbsp;`SharpSCCM.exe local siteinfo`
 
-Output:
+Example Output:
 ```
 PS C:\Users\cave.johnson.APERTURE\SharpSCCM\bin\x64\Release> .\SharpSCCM.exe local siteinfo  
 [+] Connecting to \\localhost\root\ccm  
