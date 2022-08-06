@@ -3,6 +3,8 @@ SharpSCCM is a post-exploitation tool designed to leverage Microsoft Endpoint Co
 
 # Features
 - User hunting and lateral movement functions ported from [PowerSCCM](https://enigma0x3.net/2016/02/29/offensive-operations-with-powersccm/)
+- Requesting NTLM authentication from SCCM clients for [lateral movement](https://posts.specterops.io/relaying-ntlm-authentication-from-sccm-clients-7dccb8f92867)
+- Credential gathering (Network Access Accounts) by [@subat0mik](https://posts.specterops.io/the-phantom-credentials-of-sccm-why-the-naa-wont-die-332ac7aa1ab9)
 - Functionality to abuse newly discovered attack primitives for [coercing NTLM authentication](https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a) in SCCM sites where automatic site assignment and site-wide client push installation is enabled.
 
 This tool can be used to demonstrate the impact of configuring SCCM without the [recommended security settings](https://docs.microsoft.com/en-us/mem/configmgr/core/clients/deploy/plan/security-and-privacy-for-clients).
