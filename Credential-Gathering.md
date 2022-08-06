@@ -1,5 +1,5 @@
 # Network Access Accounts
-
+## Get Local NAAs
 ### Description
 Dump and decrypt Network Access Account credentials from the local SCCM client machine
 
