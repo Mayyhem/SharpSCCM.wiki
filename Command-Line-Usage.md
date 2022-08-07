@@ -24,6 +24,9 @@ In order to get the primary Management Point and Site Code for the local host (n
 
 # local siteinfo
 
+### Description
+Get the primary Management Point and Site Code for the local host
+
 ### Requirements
 - Medium integrity context (i.e., any user account) on a Windows SCCM client
 
