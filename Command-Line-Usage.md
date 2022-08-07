@@ -10,19 +10,7 @@ The `server` and `sitecode` arguments **must** be supplied, except when running 
   <sitecode>  The site code of the Configuration Manager server (e.g., PS1)
 ```
 
-# Subcommands
-```
-  add     A group of commands that add objects to other objects (e.g., add device to collection)
-  get     A group of commands that query certain objects and display their contents
-  invoke  A group of commands that execute actions on the server
-  local   A group of commands to interact with the local workstation/server
-  new     A group of commands that create new objects on the server
-  remove  A group of commands that deletes objects from the server
-```
-
-# Examples
-### Gather Info from SCCM Clients
-Get the primary Management Point and Site Code for the local host (needed to run additional commands against the server)
+In order to get the primary Management Point and Site Code for the local host (needed to run additional commands against the server), execute the `local siteinfo` subcommand.
 
 Requirements:
 - Medium integrity context (i.e., any user account) on a Windows SCCM client
@@ -42,6 +30,17 @@ SMS_Authority
 CurrentManagementPoint: atlas.aperture.sci  
 Name: SMS:PS1  
 -----------------------------------  
+```
+
+
+# Subcommands
+```
+  add     A group of commands that add objects to other objects (e.g., add device to collection)
+  get     A group of commands that query certain objects and display their contents
+  invoke  A group of commands that execute actions on the server
+  local   A group of commands to interact with the local workstation/server
+  new     A group of commands that create new objects on the server
+  remove  A group of commands that deletes objects from the server
 ```
 
 ### [Credential Gathering](https://github.com/Mayyhem/SharpSCCM/wiki/Credential-Gathering)
