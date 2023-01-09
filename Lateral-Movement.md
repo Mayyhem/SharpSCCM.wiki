@@ -55,8 +55,8 @@ PS C:\Users\cave.johnson.APERTURE\SharpSCCM\bin\x64\Release> .\SharpSCCM.exe atl
 Coerce the server to authenticate to an arbitrary destination via NTLM (if enabled) by registering a new device and sending a heartbeat data discovery record (DDR) with the ClientInstalled flag set to false.
 
 ### Requirements
-- Medium integrity context (i.e., any user account) on a Windows SCCM client
-- Automatic site-wide client push installation is enabled
+- Medium integrity context (i.e., any user account) on a Windows system with connectivity to an SCCM management point
+- Automatic site assignment and site-wide client push installation are enabled
 - Fallback to NTLM authentication is not explicitly disabled
 
 ### Example Usage
