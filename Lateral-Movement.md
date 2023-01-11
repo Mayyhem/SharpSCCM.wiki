@@ -52,7 +52,12 @@ PS C:\Users\cave.johnson.APERTURE\SharpSCCM\bin\x64\Release> .\SharpSCCM.exe atl
 # invoke client-push
 
 ### Description
-Coerce the server to authenticate to an arbitrary destination via NTLM (if enabled) by registering a new device and sending a heartbeat data discovery record (DDR) with the ClientInstalled flag set to false.
+Coerce the server to authenticate to an arbitrary destination via NTLM (if enabled) by registering a new device and sending a heartbeat data discovery record (DDR) with the ClientInstalled flag set to false. 
+
+This function can be used to:
+- take over an SCCM site by relaying SMB authentication to MSSQL (or SMB, if signing is not required) on the site database server
+- take over an SCCM site by relaying HTTP authentication to LDAP on a domain controller where signing or channel binding is not required
+- take over SCCM clients by relaying SMB authentication to SMB on clients where signing is not required and installation accounts are members of the local Administrators group
 
 ### Requirements
 - Medium integrity context (i.e., any user account) on a Windows system with connectivity to an SCCM management point
@@ -96,7 +101,7 @@ PS C:\Users\cave.johnson.APERTURE\SharpSCCM\bin\x64\Release> .\SharpSCCM.exe atl
 # get primary-user
 
 ### Description
-When enabled, automatic User Device Affinity identifies a user’s device(s) as any computer they used for > 48 hours 30-day period by default. SCCM admins can also import user devices manually. This command displays the device(s) where a specified user has User Device Affinity (e.g., their workstation).
+When enabled, automatic User Device Affinity identifies a user’s device(s) as any computer they used for > 48 hours within a 30-day period by default. SCCM admins can also import user devices manually. This command displays the device(s) where a specified user has User Device Affinity (e.g., their workstation).
 
 ### Requirements
 
