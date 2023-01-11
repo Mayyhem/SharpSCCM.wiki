@@ -6,3 +6,5 @@
 4. Build Solution (Ctrl + Shift + B)
 
 A version of the SharpSCCM assembly that contains all of its dependencies will be placed in the $(TargetDir) directory (e.g., .\SharpSCCM\bin\x64\Release\SharpSCCM_merged.exe).
+
+If Visual Studio displays red underlines under the code, try building anyway and they should go away.
