@@ -84,3 +84,60 @@ Create a new hidden application with the name `app01` that launches `calc.exe`:
 [+] Successfully created application
 [+] Completed execution in 00:00:22.8538193
 ```
+
+---
+
+# new deployment
+
+### Description
+Create an assignment to deploy an application to a collection by contacting a management via WMI
+
+### Requirements
+Permitted security roles:
+  - Full Administrator
+  - Application Administrator
+  - Application Deployment Manager
+  - Operations Administrator
+
+### Usage
+```
+SharpSCCM new deployment [options]
+
+Options:
+  -a, --application-name <application-name>   The name of the application to deploy
+  (REQUIRED)
+  -c, --collection-name <collection-name>     The name of the collection to deploy the
+                                              application to
+  -i, --collection-id <collection-id>         The CollectionID of the collection to add the
+                                              specified device or user to
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
+                                              management point to connect to (default: the
+                                              current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., "PS1")
+                                              (default: the site code of the client running
+                                              SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
+```
+
+### Examples
+Create a new deployment of the `app01` application to the `DEVICES` collection:
+```
+.\SharpSCCM.exe new deployment -a app01 -c DEVICES
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Creating new deployment of app01 to DEVICES (PS10004C)
+[+] Found the app01 application
+[+] Successfully created deployment of app01 to DEVICES (PS10004C)
+[+] New deployment name: app01_PS10004C_Install
+[+] Completed execution in 00:00:06.0505442
+```
