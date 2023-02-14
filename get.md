@@ -20,26 +20,26 @@ Options:
 
 ### Subcommands
 ```
-  application                   Get information on applications from a management point via WMI
+  applications                  Get information on applications from a management point via WMI
   classes                       Get a list of WMI classes from a management point
   class-instances               Get information on WMI class instances from a management point
   class-properties              Get all properties of a specified WMI class from a management point
-  collection                    Get information on collections from a management point via WMI
-  collection-member             Get the members of a specified collection from a management point via WMI
-  collection-rule               Get the rules that are evaluated to add members to a collection from a management point
-  deployment                    Get information on deployments from a management point via WMI
-  device                        Get information on devices from a management point via WMI
-  primary-user                  Get information on primary users set for devices from a management point via WMI
+  collections                   Get information on collections from a management point via WMI
+  collection-members            Get the members of a specified collection from a management point via WMI
+  collection-rules              Get the rules that are evaluated to add members to a collection from a management point
+  deployments                   Get information on deployments from a management point via WMI
+  devices                       Get information on devices from a management point via WMI
+  primary-users                 Get information on primary users set for devices from a management point via WMI
   naa, secrets                  Request the machine policy from a management point via HTTP to obtain credentials for
                                 network access accounts, collection variables, and task sequences
   site-push-settings            Get automatic client push installation settings from a management point via WMI
   software                      Query a management point for distribution point content locations
-  user                          Get information on users from a management point via WMI
+  users                         Get information on users from a management point via WMI
 ```
 
 ---
 
-# get application
+# get applications
 
 ### Description
 Get information on applications from a management point via WMI
@@ -56,7 +56,7 @@ Permitted security roles:
 
 ### Usage
 ```
-  SharpSCCM get application [options]
+  SharpSCCM get applications [options]
 
 Options:
   -c, --count                                 Returns the number of rows that match the specified criteria
@@ -84,7 +84,7 @@ Options:
 ### Examples
 Query the current management point for applications with names containing "app01":
 ```
-.\SharpSCCM.exe get application -n app01
+.\SharpSCCM.exe get applications -n app01
 
   _______ _     _ _______  ______  _____  _______ _______ _______ _______
   |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
@@ -287,7 +287,7 @@ Options:
 ```
 
 ### Examples
-Query the current management point for the property names for the `SMS_Admin` class.
+Query the current management point for the property names for the `SMS_Admin` class:
 ```
 .\SharpSCCM.exe get class-properties SMS_Admin
 
@@ -331,7 +331,169 @@ SourceSite (String)
 
 ---
 
-# get collection
+# get collections
+
+### Description
+Get information on collections from a management point via WMI
+
+### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
+### Usage
+```
+  SharpSCCM get collections [options]
+
+Options:
+  -c, --count                                 Returns the number of rows that match the
+                                              specified criteria
+  -i, --id <id>                               A string to search for in collection CollectionIDs
+                                              (returns all collections where the CollectionID
+                                              contains the provided string)
+  -n, --name <name>                           A string to search for in collection names
+                                              (returns all collections where the collections
+                                              name contains the provided string)
+  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
+                                              returned by the query (e.g., "Name DESC")
+                                              (default: ascending (ASC) order)
+  -p, --properties <properties>               Specify this option for each property to query
+                                              (e.g., "-p Name -p MemberCount"
+  -v, --verbose                               Display all class properties and their values
+  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
+                                              returned by the query (e.g., "Name='collection0'"
+                                              or "Name LIKE '%collection%'")
+  -z, --dry-run                               Display the resulting WQL query but do not connect
+                                              to the specified server and execute it
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
+                                              management point to connect to (default: the
+                                              current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
+                                              (default: the site code of the client running
+                                              SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
+```
+
+### Examples
+Query the current management point for the collection with the CollectionID "PS100058":
+```
+.\SharpSCCM.exe get collections -i PS100058
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Executing WQL query: SELECT CollectionID,CollectionType,IsBuiltIn,LastMemberChangeTime,LastRefreshTime,LimitToCollectionName,MemberClassName,MemberCount,Name FROM SMS_Collection WHERE CollectionID LIKE '%PS100058%'
+-----------------------------------
+SMS_Collection
+-----------------------------------
+CollectionID: PS100058
+CollectionType: 1
+IsBuiltIn: False
+LastMemberChangeTime: 20230131132018.000000+***
+LastRefreshTime: 20230131132018.000000+***
+LimitToCollectionName: All Users
+MemberClassName: SMS_CM_RES_COLL_PS100058
+MemberCount: 7
+Name: user_be8dcf93-fcc6-4715-9e66-9828efe60cab
+-----------------------------------
+[+] Completed execution in 00:00:01.2059392
+```
+
+---
+
+# get collection-members
+
+### Description
+Get the members of a specified collection from a management point via WMI
+
+### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
+### Usage
+```
+  SharpSCCM get collection-members [options]
+
+Options:
+  -c, --count                                 Returns the number of rows that match the
+                                              specified criteria
+  -d, --device <device>                       The name of the device to get collection
+                                              membership for (returns all collection members
+                                              where the name contains the provided string)
+  -i, --collection-id <collection-id>         The CollectionID of the collection to get members
+                                              for
+  -n, --collection-name <collection-name>     The name of the collection to get members for
+  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
+                                              returned by the query (e.g., "Name DESC")
+                                              (default: ascending (ASC) order)
+  -p, --properties <properties>               Specify this option for each property to query
+                                              (e.g., "-p Name -p IsActive"
+  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to get
+                                              applicable rules for
+  -u, --user <user>                           The UniqueUserName of the user to get collection
+                                              membership for (e.g., "APERTURE\cave.johnson")
+                                              (returns all collection members where the name
+                                              contains the provided string)
+  -v, --verbose                               Display all class properties and their values
+  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
+                                              returned by the query (e.g., "IsActive='True'" or
+                                              "Name LIKE '%cave-johnson%'")
+  -z, --dry-run                               Display the resulting WQL query but do not connect
+                                              to the specified server and execute it
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
+                                              management point to connect to (default: the
+                                              current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
+                                              (default: the site code of the client running
+                                              SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
+```
+### Examples
+Query the current management point for members of the collection named "USERS":
+```
+.\SharpSCCM.exe get collection-members -n USERS
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Found the USERS collection (PS10004B)
+[+] Executing WQL query: SELECT CollectionID,ResourceID,ClientCertType,Domain,IsActive,IsApproved,IsAssigned,IsClient,Name,SiteCode,SMSID FROM SMS_FullCollectionMembership WHERE CollectionID='PS10004B'
+-----------------------------------
+SMS_FullCollectionMembership
+-----------------------------------
+ClientCertType:
+CollectionID: PS10004B
+Domain: APERTURE
+IsActive:
+IsApproved:
+IsAssigned: False
+IsClient: False
+Name: APERTURE\clientinstall (Client Install)
+ResourceID: 2063597570
+SiteCode:
+SMSID: APERTURE\clientinstall
+-----------------------------------
+[+] Completed execution in 00:00:02.4711624
+```
+
+---
+
+# get collection-rules
 ### Description
 ### Requirements
 ### Usage
@@ -344,7 +506,7 @@ Explanation
 
 ---
 
-# get collection-member
+# get deployments
 ### Description
 ### Requirements
 ### Usage
@@ -357,7 +519,7 @@ Explanation
 
 ---
 
-# get collection-rule
+# get devices
 ### Description
 ### Requirements
 ### Usage
@@ -370,33 +532,7 @@ Explanation
 
 ---
 
-# get deployment
-### Description
-### Requirements
-### Usage
-```
-```
-### Examples
-Explanation
-```
-```
-
----
-
-# get device
-### Description
-### Requirements
-### Usage
-```
-```
-### Examples
-Explanation
-```
-```
-
----
-
-# get primary-user
+# get primary-users
 ### Description
 ### Requirements
 ### Usage
@@ -448,7 +584,7 @@ Explanation
 
 ---
 
-# get user
+# get users
 ### Description
 ### Requirements
 ### Usage
