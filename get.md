@@ -1,10 +1,10 @@
 # Using the "get" Command Group
 This documentation was last updated on 2/13/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
-### Description
+#### Description
 A group of commands that fetch objects from a management point via WMI or HTTP(S)
 
-### Usage
+#### Usage
 ```
 SharpSCCM get [command] [options]
 
@@ -18,7 +18,7 @@ Options:
   -?, -h, --help                              Show help and usage information
 ```
 
-### Subcommands
+#### Subcommands
 ```
   application                   Get information on applications from a management point via WMI
   classes                       Get a list of WMI classes from a management point
@@ -41,10 +41,10 @@ Options:
 
 # get application
 
-### Description
+#### Description
 Get information on applications from a management point via WMI
 
-### Requirements
+#### Requirements
 Permitted security roles:
   - Full Administrator
   - Application Administrator
@@ -54,7 +54,7 @@ Permitted security roles:
   - Operations Administrator
   - Read-only Analyst
 
-### Usage
+#### Usage
 ```
   SharpSCCM get application [options]
 
@@ -81,7 +81,7 @@ Options:
   -?, -h, --help                              Show help and usage information
 ```
 
-### Examples
+#### Examples
 ```
 .\SharpSCCM.exe get application -n app01
 
