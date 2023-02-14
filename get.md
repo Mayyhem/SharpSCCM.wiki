@@ -925,7 +925,7 @@ Options:
 ### Examples
 Use the local computer's self-signed SMS certificate to request policies containing encrypted secrets from the current management point:
 ```
-.\SharpSCCM_merged.exe get secrets
+.\SharpSCCM.exe get secrets
 
   _______ _     _ _______  ______  _____  _______ _______ _______ _______
   |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
