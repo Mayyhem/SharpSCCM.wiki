@@ -1,10 +1,10 @@
 # Using the "get" Command Group
 This documentation was last updated on 2/13/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
-#### Description
+### Description
 A group of commands that fetch objects from a management point via WMI or HTTP(S)
 
-#### Usage
+### Usage
 ```
 SharpSCCM get [command] [options]
 
@@ -18,7 +18,7 @@ Options:
   -?, -h, --help                              Show help and usage information
 ```
 
-#### Subcommands
+### Subcommands
 ```
   application                   Get information on applications from a management point via WMI
   classes                       Get a list of WMI classes from a management point
@@ -41,10 +41,10 @@ Options:
 
 # get application
 
-#### Description
+### Description
 Get information on applications from a management point via WMI
 
-#### Requirements
+### Requirements
 Permitted security roles:
   - Full Administrator
   - Application Administrator
@@ -54,7 +54,7 @@ Permitted security roles:
   - Operations Administrator
   - Read-only Analyst
 
-#### Usage
+### Usage
 ```
   SharpSCCM get application [options]
 
@@ -81,7 +81,7 @@ Options:
   -?, -h, --help                              Show help and usage information
 ```
 
-#### Examples
+### Examples
 ```
 .\SharpSCCM.exe get application -n app01
 
@@ -116,4 +116,290 @@ NumberOfUsersWithFailure: 0
 SourceSite: PS1
 -----------------------------------
 [+] Completed execution in 00:00:01.7312188
+```
+
+---
+
+# get classes
+
+### Description
+Get a list of WMI classes from a management point
+
+### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
+### Usage
+```
+  SharpSCCM get classes [options]
+
+Options:
+  -n, --wmi-namespace <wmi-namespace>         The WMI namespace to query (default:
+                                              "root\SMS\site_<site-code>")
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
+                                              management point to connect to (default: the
+                                              current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
+                                              (default: the site code of the client running
+                                              SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
+```
+
+### Examples
+Query the current management point for a list of classes in the default location, `root\SMS\site_<sitecode>`:
+```
+.\SharpSCCM.exe get classes
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Executing WQL query: SELECT * FROM meta_class
+__AbsoluteTimerInstruction
+__ACE
+__AggregateEvent
+__ClassCreationEvent
+__ClassDeletionEvent
+__ClassModificationEvent
+__ClassOperationEvent
+__ClassProviderRegistration
+__ConsumerFailureEvent
+__Event
+__EventConsumer
+__EventConsumerProviderRegistration
+__EventDroppedEvent
+__EventFilter
+__EventGenerator
+__EventProviderRegistration
+__EventQueueOverflowEvent
+__ExtendedStatus
+__ExtrinsicEvent
+__FilterToConsumerBinding
+__IndicationRelated
+__InstanceCreationEvent
+__InstanceDeletionEvent
+__InstanceModificationEvent
+__InstanceOperationEvent
+__InstanceProviderRegistration
+__IntervalTimerInstruction
+__MethodInvocationEvent
+__MethodProviderRegistration
+__NAMESPACE
+__NamespaceCreationEvent
+__NamespaceDeletionEvent
+__NamespaceModificationEvent
+__NamespaceOperationEvent
+__NotifyStatus
+__NTLMUser9X
+__ObjectProviderRegistration
+__PARAMETERS
+__PropertyProviderRegistration
+__Provider
+__ProviderRegistration
+__QOSFailureEvent
+__SecurityDescriptor
+__SecurityRelatedClass
+__SystemClass
+__SystemEvent
+__SystemSecurity
+__thisNAMESPACE
+__TimerEvent
+__TimerInstruction
+__TimerNextFiring
+__Trustee
+__Win32Provider
+CIM_ClassCreation
+CIM_ClassDeletion
+CIM_ClassIndication
+CIM_ClassModification
+CIM_Error
+CIM_Indication
+CIM_InstCreation
+CIM_InstDeletion
+CIM_InstIndication
+CIM_InstModification
+ExtensionProvider
+MDM_GenericAppConfiguration
+MLSImport_Status
+MSFT_ExtendedStatus
+MSFT_WmiError
+SMS_AAD_Application
+SMS_AAD_Application_Ex
+SMS_AAD_Discovery_Settings
+SMS_AAD_Sync_Settings
+SMS_AAD_Tenant
+SMS_AAD_Tenant_Ex
+SMS_AAD_Tenant_Ex_Property
+SMS_ActionAccountResult
+SMS_ADDomain
+SMS_ADForest
+SMS_ADForestDiscoveryStatus
+SMS_Admin
+<...SNIP...>
+[+] Completed execution in 00:00:03.3732989
+```
+
+---
+
+# get class-instances
+
+### Description
+
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get class-properties
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get collection
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get collection-member
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get collection-rule
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get deployment
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get device
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get primary-user
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get naa / get secrets
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get site-push-settings
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get software
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
+```
+
+---
+
+# get user
+### Description
+### Requirements
+### Usage
+```
+```
+### Examples
+Explanation
+```
 ```
