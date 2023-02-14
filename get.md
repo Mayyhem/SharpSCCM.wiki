@@ -495,26 +495,210 @@ SMSID: APERTURE\clientinstall
 
 # get collection-rules
 ### Description
+Get the rules that are evaluated to add members to a collection from a management point via WMI
+
 ### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
 ### Usage
 ```
+SharpSCCM get collection-rules [options]
+
+Options:
+  -d, --device <device>                       The name of the device to get applicable rules for
+  -i, --collection-id <collection-id>         The CollectionID of the collection to get
+                                              applicable rules for
+  -n, --collection-name <collection-name>     The name of the collection to get applicable rules
+                                              for
+  -u, --user <user>                           The UniqueUserName of the user to get applicable
+                                              rules for (e.g., "APERTURE\cave.johnson")
+  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to get
+                                              applicable rules for
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
+                                              management point to connect to (default: the
+                                              current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
+                                              (default: the site code of the client running
+                                              SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
 ```
 ### Examples
-Explanation
+Query the current management point for collection rules applicable to the device `CAVE-JOHNSON-PC`:
 ```
+.\SharpSCCM.exe get collection-rules -d CAVE-JOHNSON-PC
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Found resource named CAVE-JOHNSON-PC with ResourceID 16777274
+[+] Searching for matching collection rules
+[+] Found 1 matching collection rule at depth 2 that references other collections
+[+] Increasing search depth to 3 and looping through collection rules again to resolve any nested rules
+[+] 2 loops remaining
+[+] 1 loop remaining
+-----------------------------------
+CollectionID: SMS00001
+Collection Name: All Systems
+RuleName: All Systems
+QueryID: 1
+Query Expression: select * from sms_r_system
+-----------------------------------
+CollectionID: SMS00001
+Collection Name: All Systems
+RuleName: All Unknown Computers
+QueryID: 2
+Query Expression: select SMS_R_UNKNOWNSYSTEM.ResourceID,SMS_R_UNKNOWNSYSTEM.ResourceType,SMS_R_UNKNOWNSYSTEM.Name,SMS_R_UNKNOWNSYSTEM.Name,SMS_R_UNKNOWNSYSTEM.Name from SMS_R_UnknownSystem
+-----------------------------------
+CollectionID: SMS00001
+Collection Name: All Systems
+RuleName: All Provisioning Devices
+QueryID: 3
+Query Expression: select SMS_R_PROVISIONINGSYSTEM.ResourceID,SMS_R_PROVISIONINGSYSTEM.ResourceType,SMS_R_PROVISIONINGSYSTEM.Name,SMS_R_PROVISIONINGSYSTEM.Name,SMS_R_PROVISIONINGSYSTEM.Name from SMS_R_ProvisioningSystem
+-----------------------------------
+CollectionID: SMS000KM
+Collection Name: Co-management Eligible Devices
+RuleName: Co-management Eligible Devices
+QueryID: 1
+Query Expression: select s.* from sms_r_system AS s join sms_G_System_Operating_System AS o ON o.ResourceID = s.ResourceID where s.Client = 1 and s.Decommissioned = 0 and s.Obsolete = 0 and s.ClientType = 1 and s.ClientEdition in (0,7) and (o.ProductType = 1 or o.OperatingSystemSKU = 175) and o.BuildNumber >= 16299
+-----------------------------------
+CollectionID: SMSDM003
+Collection Name: All Desktop and Server Clients
+RuleName: All Client Systems
+QueryID: 1
+Query Expression: select SMS_R_System.ResourceID,SMS_R_System.ResourceType,SMS_R_System.Name,SMS_R_System.SMSUniqueIdentifier,SMS_R_System.ResourceDomainORWorkgroup,SMS_R_System.Client from SMS_R_System where (ClientType = 1) OR (SMS_R_System.AgentEdition0 = 5)
+-----------------------------------
+CollectionID: SMSDM003
+Collection Name: All Desktop and Server Clients
+RuleName: All Client Systems
+QueryID: 1
+Query Expression: select SMS_R_System.ResourceID,SMS_R_System.ResourceType,SMS_R_System.Name,SMS_R_System.SMSUniqueIdentifier,SMS_R_System.ResourceDomainORWorkgroup,SMS_R_System.Client from SMS_R_System where (ClientType = 1) OR (SMS_R_System.AgentEdition0 = 5)
+-----------------------------------
+CollectionID: PS10004C
+Collection Name: DEVICES
+RuleName: contains_contains_contains_justcave
+IncludeCollectionID: PS10005C
+-----------------------------------
+CollectionID: PS10004C
+Collection Name: DEVICES
+RuleName: contains_contains_contains_justcave
+QueryID: 5
+Query Expression:select SMS_R_SYSTEM.ResourceID,SMS_R_SYSTEM.ResourceType,SMS_R_SYSTEM.Name,SMS_R_SYSTEM.SMSUniqueIdentifier,SMS_R_SYSTEM.ResourceDomainORWorkgroup,SMS_R_SYSTEM.Client from SMS_R_System
+-----------------------------------
+CollectionID: PS100054
+Collection Name: justcave
+RuleName: CAVE-JOHNSON-PC
+ResourceClassName: SMS_R_System
+ResourceID: 16777274
+-----------------------------------
+CollectionID: PS10005A
+Collection Name: contains_justcave
+RuleName: justcave
+IncludeCollectionID: PS100054
+-----------------------------------
+CollectionID: PS10005B
+Collection Name: contains_contains_justcave
+RuleName: contains_justcave
+IncludeCollectionID: PS10005A
+-----------------------------------
+CollectionID: PS10005C
+Collection Name: contains_contains_contains_justcave
+RuleName: contains_contains_justcave
+IncludeCollectionID: PS10005B
+-----------------------------------
+[+] Completed execution in 00:00:44.4591760
 ```
 
 ---
 
 # get deployments
+
 ### Description
+Get information on deployments from a management point via WMI
+
 ### Requirements
+Permitted security roles:
+  - Full Administrator
+  - Application Administrator
+  - Application Author
+  - Application Deployment Manager
+  - Operating System Deployment Manager
+  - Operations Administrator
+  - Read-only Analyst
+
 ### Usage
 ```
+SharpSCCM get deployments [options]
+
+Options:
+  -c, --count                                 Returns the number of rows that match the
+                                              specified criteria
+  -n, --name <name>                           A string to search for in deployment names
+                                              (returns all deployments where the name contains
+                                              the provided string)
+  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
+                                              returned by the query (e.g., "Name DESC")
+                                              (default: ascending (ASC) order)
+  -p, --properties <properties>               Specify this option for each property to query
+                                              (e.g., "-p Name -p MemberCount"
+  -v, --verbose                               Display all class properties and their values
+  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
+                                              returned by the query (e.g., "Name='collection0'"
+                                              or "Name LIKE '%collection%'")
+  -z, --dry-run                               Display the resulting WQL query but do not connect
+                                              to the specified server and execute it
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
+                                              management point to connect to (default: the
+                                              current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
+                                              (default: the site code of the client running
+                                              SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
 ```
+
 ### Examples
-Explanation
+Query the current management point for a list of all deployments:
 ```
+.\SharpSCCM.exe get deployments
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Executing WQL query: SELECT AssignmentID,ApplicationName,AssignedCI_UniqueID,AssignedCIs,AssignmentName,CollectionName,Enabled,EnforcementDeadline,LastModificationTime,LastModifiedBy,NotifyUser,SourceSite,TargetCollectionID,UserUIExperience FROM SMS_ApplicationAssignment
+-----------------------------------
+SMS_ApplicationAssignment
+-----------------------------------
+ApplicationName: app01
+AssignedCI_UniqueID: ScopeId_48DB7509-611A-4CA7-985A-E9EF6621930B/Application_c22a8f88-4235-4526-aa4e-15c60883454a/1
+AssignedCIs: 16777961
+AssignmentName: app01_PS10004C_Install
+CollectionName: DEVICES
+Enabled: True
+EnforcementDeadline: 20230213184800.000000+***
+LastModificationTime: 20230214024856.000000+000
+LastModifiedBy: APERTURE\cave.johnson
+NotifyUser: False
+SourceSite: PS1
+TargetCollectionID: PS10004C
+UserUIExperience: False
+-----------------------------------
+[+] Completed execution in 00:00:01.8626937
 ```
 
 ---
