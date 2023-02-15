@@ -1047,37 +1047,131 @@ NetworkAccessPassword: 89130000EC0960EAB206912DEE19915706CC742ACF06703B81FC410F4
 
 # get site-push-settings
 ### Description
+Get automatic client push installation settings from a management point via WMI
+
 ### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
 ### Usage
 ```
+SharpSCCM get site-push-settings [options]
+
+Options:
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
+                                              to (default: the current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
+                                              client running SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
 ```
 ### Examples
-Explanation
+Get automatic client push installation settings from a management point via WMI:
 ```
-```
+.\SharpSCCM.exe get site-push-settings
 
----
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
 
-# get software
-### Description
-### Requirements
-### Usage
-```
-```
-### Examples
-Explanation
-```
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Fallback to NTLM is enabled
+[+] Install client software on the following computers:
+      Workstations and Servers (excluding domain controllers)
+[+] Automatic site-wide client push installation is not enabled
+[+] Discovered client push installation account: APERTURE\cave.johnson
+[+] The client installed flag is not automatically cleared on inactive clients, preventing automatic reinstallation
+[+] Completed execution in 00:00:01.8961712
 ```
 
 ---
 
 # get users
 ### Description
+Get information on users from a management point via WMI
+  
 ### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
 ### Usage
 ```
+SharpSCCM get users [options]
+
+Options:
+  -c, --count                                 Returns the number of rows that match the specified criteria
+  -n, --name <name>                           A user to search for (returns all users with names containing the
+                                              provided string)
+  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data returned by the query (e.g.,
+                                              "UniqueUserName DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>               Specify this option for each property to query (e.g., "-p Name -p
+                                              UniqueUserName"
+  -v, --verbose                               Display all class properties and their values
+  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data returned by the query,
+                                              including escaped backslashes (e.g.,
+                                              "UniqueUserName='APERTURE\\cave.johnson'" or "UniqueUserName LIKE
+                                              '%cave.johnson%'")
+  -z, --dry-run                               Display the resulting WQL query but do not connect to the specified
+                                              server and execute it
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
+                                              to (default: the current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
+                                              client running SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
 ```
 ### Examples
-Explanation
+Query the current management point for users where the name of the user contains "cave":
 ```
+.\SharpSCCM.exe get users -n cave
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Executing WQL query: SELECT * FROM SMS_R_User WHERE UniqueUserName LIKE '%cave%'
+-----------------------------------
+SMS_R_User
+-----------------------------------
+AADTenantID:
+AADUserID:
+ADObjectCreationTime: 20230103144431.000000+***
+AgentName: SMS_AD_USER_DISCOVERY_AGENT, SMS_AD_SECURITY_GROUP_DISCOVERY_AGENT
+AgentSite: PS1, PS1
+AgentTime: 20230124231501.000000+***, 20230202181130.000000+***
+CloudUserId:
+CreationDate: 20230124231504.853000+***
+DistinguishedName: CN=Cave Johnson,CN=Users,DC=APERTURE,DC=SCI
+FullDomainName: APERTURE.SCI
+FullUserName: Cave Johnson
+Mail:
+Name: APERTURE\cave.johnson (Cave Johnson)
+NetworkOperatingSystem: Windows NT
+ObjectGUID: Can't display UInt8 as a String
+PrimaryGroupID: 513
+ResourceId: 2063597575
+ResourceType: 4
+SecurityGroupName: APERTURE\Domain Users
+SID: S-1-5-21-3371398565-414029199-3966136581-1103
+UniqueUserName: APERTURE\cave.johnson
+UserAccountControl: 66048
+UserContainerName: APERTURE\USERS
+UserGroupName: APERTURE\Domain Users
+UserName: cave.johnson
+UserOUName:
+UserPrincipalName: cave.johnson@APERTURE.SCI
+WindowsNTDomain: APERTURE
+-----------------------------------
+[+] Completed execution in 00:00:00.8389530
 ```
