@@ -1,9 +1,9 @@
 # Using the "local" Command Group
 
-# Description
+### Description
 A group of commands to interact with the local workstation/server
 
-# Usage
+### Usage
 ```
 SharpSCCM local [command] [options]
 
@@ -11,7 +11,7 @@ Options:
   --debug         Print debug messages for troubleshooting
   -?, -h, --help  Show help and usage information
 ```
-# Subcommands
+### Subcommands
 ```
   classes                       Get a list of local WMI classes
   class-instances <wmi-class>   Get information on local WMI class instances
