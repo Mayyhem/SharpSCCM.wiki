@@ -5,19 +5,13 @@ All commands and subcommands have a help page that is automatically generated us
 
 # Subcommands
 ```
-  add     A group of commands that add objects to other objects (e.g., add device to collection)
-  get     A group of commands that query certain objects and display their contents
-  exec    A command to execute an application from a specified UNC path or request NTLM authentication from a client device
-  invoke  A group of commands that execute actions on the server
+  exec    Execute a command, binary, or script on a client or request NTLM authentication from a client
+  get     A group of commands that fetch objects from a management point via WMI or HTTP(S)
+  invoke  A group of commands that execute actions on a management point
   local   A group of commands to interact with the local workstation/server
-  new     A group of commands that create new objects on the server
-  remove  A group of commands that deletes objects from the server
+  new     A group of commands that create new objects by contacting a management point via WMI or HTTP(S)
+  remove  A group of commands that deletes objects by contacting a management point via WMI
 ```
 
 # Required Arguments
 The `server` and `sitecode` arguments are no longer required. By default, SharpSCCM will use the current management point of the client device it is executed from.
-
-# [Credential Gathering](https://github.com/Mayyhem/SharpSCCM/wiki/Credential-Gathering)
-
-# [Lateral Movement](https://github.com/Mayyhem/SharpSCCM/wiki/Lateral-Movement)
-
