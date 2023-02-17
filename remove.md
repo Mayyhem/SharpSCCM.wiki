@@ -209,17 +209,38 @@ Permitted security roles:
 SharpSCCM remove collection-rule [options]
 
 Options:
-  -c, --collection-id <collection-id> (REQUIRED)  The CollectionID of the collection to remove the resource from (e.g., "PS100020"
+  -i, --collection-id <collection-id> (REQUIRED)  The CollectionID of the collection to remove the resource from (e.g., "PS100020")
   -q, --query-id <query-id> (REQUIRED)            The QueryID of the rule to remove from the specified collection
-  -mp, --management-point <management-point>      The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                                  client running SharpSCCM)
+  -mp, --management-point <management-point>      The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current
+                                                  management point of the client running SharpSCCM)
   -sc, --site-code <site-code>                    The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
   --debug                                         Print debug messages for troubleshooting
   -?, -h, --help                                  Show help and usage information
 ```
 ### Examples
-Explanation
+Remove the rule with a `QueryID` value of `2` from the `PS10004C` collection:
 ```
+.\SharpSCCM.exe remove collection-rule -i PS10004C -q 2
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Found matching rule for CollectionID PS10004C
+-----------------------------------
+CollectionRule
+-----------------------------------
+QueryExpression: select SMS_R_SYSTEM.ResourceID,SMS_R_SYSTEM.ResourceType,SMS_R_SYSTEM.Name,SMS_R_SYSTEM.SMSUniqueIdentifier,SMS_R_SYSTEM.ResourceDomainORWorkgroup,SMS_R_SYSTEM.Client from SMS_R_System where SMS_R_System.MDMDeviceCategoryID = "613E03DB-8D34-4C66-AB13-D142E2C714C2"
+QueryID: 2
+RuleName: mycat
+-----------------------------------
+[+] Successfully removed collection rule
+[+] Completed execution in 00:00:01.1073859
 ```
 
 ---
