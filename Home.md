@@ -12,13 +12,20 @@ This tool can be used to demonstrate the impact of configuring SCCM without the 
 
 SharpSCCM works from any Windows machine running the SCCM client software and leverages Windows Management Instrumentation (WMI) and the ConfigMgr Client Messaging SDK to communicate with SCCM management points.
 
+# Development
+Microsoft's [Windows and Office 365 deployment lab kit](https://docs.microsoft.com/en-us/microsoft-365/enterprise/modern-desktop-deployment-and-management-lab?view=o365-worldwide) can deploy a fully operational SCCM lab in Hyper-V in less than an hour. You only need the following systems to begin testing SharpSCCM functionality:
+- CM1: Configuration Manager Primary Site Server, Management Point, and Site Database Server
+- GW1: Configuration Manager Client
+- DC1: Domain Controller
+
+For debugging, I share a directory in GW1 that is accessible from my host running Visual Studio, execute the Visual Studio Remote Debugger on GW1, configure a post-build job to copy the solution files to the share on GW1, and configure Visual Studio to remote debug on GW1. 
+
 # Research
 Research is ongoing to add SharpSCCM features to:
 - execute SharpSCCM actions in environments that require PKI certificates
 - escalate privileges from local administrator on site servers to SCCM Full Administrator
 
-If you're interested in collaborating, please hit me up on Twitter ([@_Mayyhem](https://twitter.com/_Mayyhem))!
-
+If you're interested in collaborating, please hit me up on Twitter ([@_Mayyhem](https://twitter.com/_Mayyhem)) or the BloodHoundGang Slack!
 
 
 
