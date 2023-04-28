@@ -37,6 +37,7 @@ The following people have contributed to this project:
 Some features were built based on the work of the following people:
 - Matt Nelson ([@enigma0x3](https://twitter.com/enigma0x3))
 - Will Schroeder ([@harmj0y](https://twitter.com/harmj0y))
+- Benjamin Delpy ([@gentilkiwi](https://twitter.com/gentilkiwi))
 - Adam Chester ([@_xpn_](https://twitter.com/_xpn_))
 - [guervild](https://github.com/guervild)
 
