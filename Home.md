@@ -25,6 +25,24 @@ Research is ongoing to add SharpSCCM features to:
 - execute SharpSCCM actions in environments that require PKI certificates
 - escalate privileges from local administrator on site servers to SCCM Full Administrator
 
+# Supporters
+The time I'm able to spend researching, developing, and improving SharpSCCM would not be possible without [SpecterOps's](https://www.specterops.io/) sponsorship of the project as part of their commitment to transparency and support for open-source development. I'm immensely grateful for their guidance and support.
+
+# Contributions
+The following people have contributed to this project:
+- Duane Michael ([@subat0mik](https://twitter.com/subat0mik))
+- Evan McBroom ([@EvanMcBroom](https://twitter.com/mcbroom_evan))
+- Diego Lomellini ([@DiLomSec1](https://twitter.com/DiLomSec1))
+
+Some features were built based on the work of the following people:
+- Matt Nelson ([@enigma0x3](https://twitter.com/enigma0x3))
+- Will Schroeder ([@harmj0y](https://twitter.com/harmj0y))
+- Adam Chester ([@_xpn_](https://twitter.com/_xpn_))
+- [guervild](https://github.com/guervild)
+
+Special thanks to others who submitted PRs/fixes:
+- John Lambert ([@JohnLaTwC](https://twitter.com/JohnLaTwC))
+
 If you're interested in collaborating, please hit me up on Twitter ([@_Mayyhem](https://twitter.com/_Mayyhem)) or the BloodHoundGang Slack!
 
 
