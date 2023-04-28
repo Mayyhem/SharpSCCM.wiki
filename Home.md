@@ -44,7 +44,7 @@ Some features were built based on the work of the following people:
 Special thanks to others who submitted PRs/fixes:
 - John Lambert ([@JohnLaTwC](https://twitter.com/JohnLaTwC))
 
-If you're interested in collaborating, please hit me up on Twitter ([@_Mayyhem](https://twitter.com/_Mayyhem)) or the BloodHoundGang Slack!
+If you're interested in collaborating, please hit me up on Twitter ([@_Mayyhem](https://twitter.com/_Mayyhem)) or the [BloodHoundGang Slack](http://bloodhoundgang.herokuapp.com/)!
 
 
 
