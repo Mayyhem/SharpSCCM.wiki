@@ -7,18 +7,195 @@ A group of commands that execute actions on a management point
 SharpSCCM invoke [command] [options]
 
 Options:
+```
   -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
                                               client running SharpSCCM)
   -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
   --debug                                     Print debug messages for troubleshooting
   -?, -h, --help                              Show help and usage information
+```
 
 ### Subcommands
 ```
+  admin-service  Invoke an arbitrary CMPivot query against a collection of clients or a single client via AdminService
   client-push    Force the primary site server to authenticate to an arbitrary destination via NTLM using each configured account and its domain computer account
   query <query>  Execute a given WQL query on a management point or other server
   update         Force clients to check for updates and execute any new applications that are available
 ```
+
+---
+
+# invoke admin-service
+
+### Description
+  Invoke an arbitrary CMPivot query against a collection of clients or a single client via AdminService
+    
+### Requirements
+  - Full Administrator
+  - https://learn.microsoft.com/en-us/mem/configmgr/core/servers/manage/cmpivot#permissions
+
+### Usage
+```
+  SharpSCCM_merged invoke admin-service [options]
+
+Options:
+  -q, --query <query>                         The query you want to execute against a collection of clients or single
+                                              client (e.g., --query "IPConfig")
+  -i, --collection-id <collection-id>         The collectionId to point the query to. (e.g., SMS00001 for all systems
+                                              collection)
+  -r, --resource-id <resource-id>             The unique ResourceID of the device to point the query to. Please see
+                                              command "get resourceId" to retrieve the ResourceID for a user or device
+  -d, --delay <delay>                         Seconds between requests when checking for results from the API,(e.g.,
+                                              --delay 5) (default: requests are made every 5 seconds)
+  -re, --retries <retries>                    The total number of attempts to check for results from the API before a
+                                              timeout is thrown.
+                                               (e.g., --timeout 5) (default: 5 attempts will be made before a timeout
+  -j, --json                                  Get JSON output
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
+                                              to (default: the current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of
+                                              the client running SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  -?, -h, --help                              Show help and usage information
+```
+### Examples
+Get members of the local Administrators group from a specified device:
+```
+.\SharpSCCM_merged.exe invoke admin-service -q "Administrators" -r 16777274
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Sending query to AdminService
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.RunCMPivot"
+[+] OperationId found: 16795661
+[+] Attempt 1 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795661)"
+[+] 5 seconds until next attempt
+[+] Attempt 2 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795661)"
+[+] 5 seconds until next attempt
+[+] Attempt 3 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795661)"
+[+] 5 seconds until next attempt
+[+] Successfully retrieved results from AdminService
+
+---------------- CMPivot data #1 ------------------
+
+ObjectClass                   : User
+
+Name                          : APERTURE\ATLAS$
+
+PrincipalSource               : ActiveDirectory
+
+Device                        : CAVE-JOHNSON-PC
+
+--------------------------------------------
+---------------- CMPivot data #2 ------------------
+
+ObjectClass                   : User
+
+Name                          : APERTURE\cave.johnson
+
+PrincipalSource               : ActiveDirectory
+
+Device                        : CAVE-JOHNSON-PC
+
+--------------------------------------------
+---------------- CMPivot data #3 ------------------
+
+ObjectClass                   : Group
+
+Name                          : APERTURE\Domain Admins
+
+PrincipalSource               : ActiveDirectory
+
+Device                        : CAVE-JOHNSON-PC
+
+--------------------------------------------
+---------------- CMPivot data #4 ------------------
+
+ObjectClass                   : User
+
+Name                          : CAVE-JOHNSON-PC\Administrator
+
+PrincipalSource               : Local
+
+Device                        : CAVE-JOHNSON-PC
+
+--------------------------------------------
+---------------- CMPivot data #5 ------------------
+
+ObjectClass                   : User
+
+Name                          : CAVE-JOHNSON-PC\cave.johnson
+
+PrincipalSource               : Local
+
+Device                        : CAVE-JOHNSON-PC
+
+--------------------------------------------
+
+[+] Completed execution in 00:00:16.0703815
+```
+
+Get logon events for the last 8 hours from a specified device and display the output in JSON format:
+```
+.\SharpSCCM_merged.exe invoke admin-service -q "EventLog('Security',8h) | where EventID == 4624 | order by DateTime desc" -r 16777274 -j
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Sending query to AdminService
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.RunCMPivot"
+[+] OperationId found: 16795660
+[+] Attempt 1 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795660)"
+[+] 5 seconds until next attempt
+[+] Attempt 2 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795660)"
+[+] 5 seconds until next attempt
+[+] Attempt 3 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795660)"
+[+] 5 seconds until next attempt
+[+] Attempt 4 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795660)"
+[+] 5 seconds until next attempt
+[+] Successfully retrieved results from AdminService
+
+----------------  CMPivot data  ------------------
+{
+  "value": {
+    "Status": "1",
+    "MoreResult": false,
+    "Result": [
+      {
+        "EntryType": "SuccessAudit",
+        "DateTime": "2023-05-02 17:23:53",
+        "Message": "An account was successfully logged on.\r\nSubject:\r\n Security ID:  S-1-5-18\r\n Account Name:  CAVE-JOHNSON-PC$\r\n Account Domain:  APERTURE\r\n Logon ID:  0x3e7\r\nLogon Information:\r\n Logon Type:  5\r\n Restricted Admin Mode: -\r\n Remote Credential Guard: -\r\n Virtual Account:  %%1843\r\n Elevated Token:  %%1842\r\nImpersonation Level:  %%1833\r\nNew Logon:\r\n Security ID:  S-1-5-18\r\n Account Name:  SYSTEM\r\n Account Domain:  NT AUTHORITY\r\n Logon ID:  0x3e7\r\n Linked Logon ID:  0x0\r\n Network Account Name: -\r\n Network Account Domain: -\r\n Logon GUID:  {00000000-0000-0000-0000-000000000000}\r\nProcess Information:\r\n Process ID:  0x37c\r\n Process Name:  C:\\Windows\\System32\\services.exe\r\nNetwork Information:\r\n Workstation Name: -\r\n Source Network Address: -\r\n Source Port:  -\r\nDetailed Authentication Information:\r\n Logon Process:  Advapi  \r\n Authentication Package: Negotiate\r\n Transited Services: -\r\n Package Name (NTLM only): -\r\n Key Length:  0\r\nThis event is generated when a logon session is created. It is generated on the computer that was accessed.\r\nThe subject fields indicate the account on the local system which requested the logon. This is most commonly a service such as the Server service, or a local process such as Winlogon.exe or Services.exe.\r\nThe logon type field indicates the kind of logon that occurred. The most common types are 2 (interactive) and 3 (network).\r\nThe New Logon fields indicate the account for whom the new logon was created, i.e. the account that was logged on.\r\nThe network fields indicate where a remote logon request originated. Workstation name is not always available and may be left blank in some cases.\r\nThe impersonation level field indicates the extent to which a process in the logon session can impersonate.\r\nThe authentication information fields provide detailed information about this specific logon request.\r\n - Logon GUID is a unique identifier that can be used to correlate this event with a KDC event.\r\n - Transited services indicate which intermediate services have participated in this logon request.\r\n - Package name indicates which sub-protocol was used among the NTLM protocols.\r\n - Key length indicates the length of the generated session key. This will be 0 if no session key was requested.",
+        "Source": "Microsoft-Windows-Security-Auditing",
+        "EventID": "4624",
+        "Device": "CAVE-JOHNSON-PC"
+      },
+...<SNIP>...
+    ]
+  }
+}
+[+] Completed execution in 00:00:21.3716385
+```
+
+---
 
 # invoke client push
 ### Description
