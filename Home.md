@@ -33,6 +33,8 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 14. Don't link other databases to your site database, especially with DBA privileges
 15. Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
 
+More ideas for detection opportunities can be found in the Detection Guidance section of this post: https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a
+
 # Development
 Microsoft's [Windows and Office 365 deployment lab kit](https://docs.microsoft.com/en-us/microsoft-365/enterprise/modern-desktop-deployment-and-management-lab?view=o365-worldwide) can deploy a fully operational SCCM lab in Hyper-V in less than an hour. You only need the following systems to begin testing SharpSCCM functionality:
 - CM1: Configuration Manager Primary Site Server, Management Point, and Site Database Server
