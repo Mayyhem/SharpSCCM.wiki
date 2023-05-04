@@ -29,7 +29,7 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 * Site system computer accounts authenticating from an IP address that isn't their static IP
 * Canary network access accounts authenticating anywhere
 * Legitimate network access accounts authenticating to anywhere other than a distribution point
-14. Don't link other databases to your site database, esp with DBA privileges
+14. Don't link other databases to your site database, especially with DBA privileges
 15. Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
 
 # Development
