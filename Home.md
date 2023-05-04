@@ -12,6 +12,26 @@ This tool can be used to demonstrate the impact of configuring SCCM without the 
 
 SharpSCCM works from any Windows machine running the SCCM client software and leverages Windows Management Instrumentation (WMI) and the ConfigMgr Client Messaging SDK to communicate with SCCM management points.
 
+# Defensive Recommendations
+1. Require SMB signing on all site systems (prevents relay to SMB)
+2. Require Extended Protection for MSSQL on the site database (prevents relay to MSSQL)
+3. Require LDAP signing and channel binding on domain controllers (prevents relay to LDAP)
+4. Block all unnecessary connections to site systems, especially SMB (reduces coercion via SMB)
+5. Install hotfix KB15599094 and disable NTLM for client push installation (prevents push coercion)
+6. Use Enhanced HTTP and disable network access accounts in both ConfigMgr and AD
+7. Set a strong PXE boot password (prevents cracking to obtain OSD creds)
+8. Only support PXE boot from VLANs restricted to authorized administrators
+9. Disable automatic site-wide client push install, use software update-based installation instead
+10. Require PKI certificates for client authentication (prevents rogue device registration)
+11. Don't use a DA for NAA/client push/task sequences
+12. Don't enable WebClient on site systems (prevents coercion via HTTP)
+13. Monitor for suspicious activity on site systems and using site accounts
+* Site system computer accounts authenticating from an IP address that isn't their static IP
+* Canary network access accounts authenticating anywhere
+* Legitimate network access accounts authenticating to anywhere other than a distribution point
+14. Don't link other databases to your site database, esp with DBA privileges
+15. Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
+
 # Development
 Microsoft's [Windows and Office 365 deployment lab kit](https://docs.microsoft.com/en-us/microsoft-365/enterprise/modern-desktop-deployment-and-management-lab?view=o365-worldwide) can deploy a fully operational SCCM lab in Hyper-V in less than an hour. You only need the following systems to begin testing SharpSCCM functionality:
 - CM1: Configuration Manager Primary Site Server, Management Point, and Site Database Server
