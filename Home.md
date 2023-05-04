@@ -32,6 +32,8 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 * Legitimate network access accounts authenticating to anywhere other than a distribution point
 14. Don't link other databases to your site database, especially with DBA privileges
 15. Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
+16. Move from legacy LAPS to Windows LAPS with password encryption enabled
+17. Remove Extended Rights assignment from users who do not require this permission
 
 More ideas for detection opportunities can be found in the Detection Guidance section of this post: https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a
 
