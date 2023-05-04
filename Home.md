@@ -27,7 +27,8 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 12. Don't enable WebClient on site systems (prevents coercion via HTTP)
 13. Monitor for suspicious activity on site systems and using site accounts
 * Site system computer accounts authenticating from an IP address that isn't their static IP
-* Canary network access accounts authenticating anywhere
+* Client push installation accounts authenticating from anywhere other than the primary site server
+* Canary network access accounts and client push installation accounts authenticating anywhere
 * Legitimate network access accounts authenticating to anywhere other than a distribution point
 14. Don't link other databases to your site database, especially with DBA privileges
 15. Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
