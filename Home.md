@@ -13,27 +13,38 @@ This tool can be used to demonstrate the impact of configuring SCCM without the 
 SharpSCCM works from any Windows machine running the SCCM client software and leverages Windows Management Instrumentation (WMI) and the ConfigMgr Client Messaging SDK to communicate with SCCM management points.
 
 # Defensive Recommendations
-1. Require SMB signing on all site systems (prevents relay to SMB)
-2. Require Extended Protection for MSSQL on the site database (prevents relay to MSSQL)
-3. Require LDAP signing and channel binding on domain controllers (prevents relay to LDAP)
-4. Block all unnecessary connections to site systems, especially SMB (reduces coercion via SMB)
-5. Install hotfix KB15599094 and disable NTLM for client push installation (prevents push coercion)
-6. Use Enhanced HTTP and disable network access accounts in both ConfigMgr and AD
-7. Set a strong PXE boot password (prevents cracking to obtain OSD creds)
-8. Only support PXE boot from VLANs restricted to authorized administrators
-9. Disable automatic site-wide client push install, use software update-based installation instead
-10. Require PKI certificates for client authentication (prevents rogue device registration)
-11. Don't use a DA for NAA/client push/task sequences
-12. Don't enable WebClient on site systems (prevents coercion via HTTP)
-13. Monitor for suspicious activity on site systems and using site accounts
-* Site system computer accounts authenticating from an IP address that isn't their static IP
-* Client push installation accounts authenticating from anywhere other than the primary site server
-* Canary network access accounts and client push installation accounts authenticating anywhere
-* Legitimate network access accounts authenticating to anywhere other than a distribution point
-14. Don't link other databases to your site database, especially with DBA privileges
-15. Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
-16. Move from legacy LAPS to Windows LAPS with password encryption enabled
-17. Remove Extended Rights assignment from users who do not require this permission
+### ConfigMgr
+- Install hotfix KB15599094 and disable NTLM for client push installation (prevents coercion via client push)
+- Use Enhanced HTTP and disable network access accounts
+- Disable automatic site-wide client push installation, use software update-based installation instead
+- Set a strong PXE boot password (prevents cracking to obtain OSD creds)
+- Require PKI certificates for client authentication (prevents rogue device registration)
+- Don't use a member of Domain Admins for NAA/client push/domain join/task sequences
+- Don't enable WebClient on site systems (prevents coercion via HTTP)
+
+### Domain/Server
+- Require SMB signing on all site systems (prevents relay to SMB)
+- Require LDAP signing and channel binding on domain controllers (prevents relay to LDAP)
+- Disable network access accounts in AD after ConfigMgr transition to Enhanced HTTP
+- Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
+- Remove Extended Rights assignment from users who do not require this permission (prevents GetLAPSPassword for created accounts)
+- Move from legacy LAPS to Windows LAPS in Azure with password encryption enabled
+
+### Database
+- Require Extended Protection for MSSQL on the site database (prevents relay to MSSQL)
+- Don't link other databases to your site database, especially with DBA privileges
+- Set strong passwords for DBA accounts that are unique to each site database
+
+### Firewall/Network
+- Block all unnecessary connections to site systems, especially SMB (reduces coercion via SMB)
+- Only support PXE boot on VLANs restricted to authorized administrators
+
+### Security
+- Monitor for suspicious activity on site systems and using site accounts
+  * Site system computer accounts authenticating from an IP address that isn't their static IP
+  * Client push installation accounts authenticating from anywhere other than the primary site server
+  * Canary network access accounts and client push installation accounts authenticating anywhere
+  * Legitimate network access accounts authenticating to anywhere other than a distribution point
 
 More ideas for detection opportunities can be found in the Detection Guidance section of this post: https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a. Please reach out or submit an update if you have any other practical detection ideas that have minimal impact on user experience, performance, additional overhead, etc.
 
