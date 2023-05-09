@@ -45,6 +45,7 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
   * Client push installation accounts authenticating from anywhere other than the primary site server
   * Canary network access accounts and client push installation accounts authenticating anywhere
   * Legitimate network access accounts authenticating to anywhere other than a distribution point
+  * Unusual application deployments in the site's Audit Status Messages
 
 More ideas for detection opportunities can be found in the Detection Guidance section of this post: https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a. Please reach out or submit an update if you have any other practical detection ideas that have minimal impact on user experience, performance, additional overhead, etc.
 
