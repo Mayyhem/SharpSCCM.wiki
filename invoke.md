@@ -195,6 +195,52 @@ Get logon events for the last 8 hours from a specified device and display the ou
 [+] Completed execution in 00:00:21.3716385
 ```
 
+Get the contents of a specified file on disk:
+```
+.\SharpSCCM.exe invoke admin-service -d 10 -q "FileContent('C:\Windows\smscfg.ini')" -r 16777274
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Sending query to AdminService
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.RunCMPivot"
+[!] Received a 400 ('Bad request') response from the API. Falling back to SMS Provider method
+[+] Querying the local WMI repository for the current management point and site code
+[+] Connecting to \\127.0.0.1\root\CCM
+[+] Current management point: ATLAS.APERTURE.SCI
+[+] Site code: PS1
+[+] Using provided management point: ATLAS.APERTURE.SCI
+[+] Connecting to \\ATLAS.APERTURE.SCI\root\SMS\site_PS1
+[+] Fallback Method call succeeded
+[+] Attempt 1 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795818)"
+[+] 10 seconds until next attempt
+[+] Attempt 2 of 5: Checking for query operation to complete
+[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795818)"
+[+] 10 seconds until next attempt
+[+] Successfully retrieved results from AdminService
+--------------- File Contents ---------------
+[Configuration - Client Properties]
+SMS SMBIOS Serial Number Identifier=56004D0077006100720065002D00350036002000340064002000390030002000330034002000330063002000310063002000330063002000610032002D0033006200200031006200200062003700200031003300200038003000200063003600200030003300200061003900
+SID=S-1-5-21-2572574827-1168181077-1292997567
+SMS Hardware Identifier 2=002C0000010000F2
+SMS Hardware Identifier=692F0000010000F2
+SMS Unique Identifier=GUID:3358674C-7C33-44F2-8496-1A5D3116F7ED
+Previous SMSUID=GUID:3358674C-7C33-44F2-8496-1A5D3116F7ED
+Last SMSUID Change Date=01/14/2023 16:38:06
+SMS Certificate Identifier=SMS;78D612FA1FF127C8C0F8AEA67C6EB6E89AC2D74C
+Last Version=5.00.9078.1006
+[SMS MultiBoot Configuration]
+Number of Opal Installations=1
+--------------------------------------------
+[+] Completed execution in 00:00:28.0016008
+```
+
 ---
 
 # invoke client push
