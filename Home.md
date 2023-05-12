@@ -36,7 +36,7 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 - Set strong passwords for DBA accounts that are unique to each site database
 
 ### Firewall/Network
-- Block all unnecessary connections to site systems, especially SMB (reduces coercion via SMB)
+- Block all unnecessary connections to site systems, especially SMB and MSSQL (reduces coercion via SMB and relay to SMB/MSSQL)
 - Only support PXE boot on VLANs restricted to authorized administrators
 
 ### Security
