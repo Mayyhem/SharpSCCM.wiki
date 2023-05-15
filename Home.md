@@ -19,8 +19,10 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 - Disable automatic site-wide client push installation, use software update-based installation instead
 - Set a strong PXE boot password (prevents cracking to obtain OSD creds)
 - Require PKI certificates for client authentication (prevents rogue device registration)
+- [Enable multi-factor authentication for SMS Provider calls](https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/setup-migrate-backup-recovery/enable-mfa-for-sms-provider-calls)
 - Don't use a member of Domain Admins for NAA/client push/domain join/task sequences
 - Don't enable WebClient on site systems (prevents coercion via HTTP)
+- Don't manage tier zero assets (e.g., domain controllers) with ConfigMgr or treat ConfigMgr as tier zero
 
 ### Domain/Server
 - Require SMB signing on all site systems (prevents relay to SMB)
