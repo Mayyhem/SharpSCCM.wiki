@@ -57,6 +57,8 @@ Microsoft's [Windows and Office 365 deployment lab kit](https://docs.microsoft.c
 - GW1: Configuration Manager Client
 - DC1: Domain Controller
 
+You could also consider deploying a lab in Azure using a [template](https://learn.microsoft.com/en-us/samples/azure/azure-quickstart-templates/sccm-technicalpreview/) or [AutomatedLab](https://automatedlab.org/en/latest/).
+
 For debugging, I share a directory in GW1 that is accessible from my host running Visual Studio, execute the Visual Studio Remote Debugger on GW1, configure a post-build job to copy the solution files to the share on GW1, and configure Visual Studio to remote debug on GW1. 
 
 # Research
