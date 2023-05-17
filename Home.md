@@ -24,6 +24,7 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 - Don't use over-privileged credentials (e.g., Domain Admins) for NAA/client push/domain join/task sequences/collection variables
 - Don't enable WebClient on site systems (prevents coercion via HTTP)
 - Don't manage tier zero assets (e.g., domain controllers) with ConfigMgr or treat ConfigMgr as tier zero
+- Access the ConfigMgr console using accounts in the same tier as the devices in the site
 
 ### Domain/Server
 - Require SMB signing on all site systems (prevents relay to SMB)
