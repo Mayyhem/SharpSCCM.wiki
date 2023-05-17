@@ -75,6 +75,7 @@ The following people have contributed to this project:
 - Duane Michael ([@subat0mik](https://twitter.com/subat0mik))
 - Evan McBroom ([@EvanMcBroom](https://twitter.com/mcbroom_evan))
 - Diego Lomellini ([@DiLomSec1](https://twitter.com/DiLomSec1))
+- Carsten Sandker ([@0xcsandker](https://twitter.com/0xcsandker))
 
 Some features were built based on the work of the following people:
 - Matt Nelson ([@enigma0x3](https://twitter.com/enigma0x3))
