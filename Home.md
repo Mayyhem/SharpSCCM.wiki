@@ -2,7 +2,7 @@
 SharpSCCM is a post-exploitation tool designed to leverage Microsoft Endpoint Configuration Manager (a.k.a. ConfigMgr, formerly SCCM) for credential gathering and lateral movement without requiring access to the SCCM administration console GUI. 
 
 # Features
-- User hunting and lateral movement [functions ported from PowerSCCM](https://enigma0x3.net/2016/02/29/offensive-operations-with-powersccm/)
+- User location and lateral movement [functions ported from PowerSCCM](https://enigma0x3.net/2016/02/29/offensive-operations-with-powersccm/)
 - [Requesting NTLM authentication from SCCM clients](https://posts.specterops.io/relaying-ntlm-authentication-from-sccm-clients-7dccb8f92867) for lateral movement
 - [Credential gathering (Network Access Accounts)](https://posts.specterops.io/the-phantom-credentials-of-sccm-why-the-naa-wont-die-332ac7aa1ab9) by Duane Michael [@subat0mik](https://twitter.com/subat0mik)
 - [Requesting and Unobfuscating NAAs](https://blog.xpnsec.com/unobfuscating-network-access-accounts/) by Adam Chester [@\_xpn\_](https://twitter.com/_xpn_)
