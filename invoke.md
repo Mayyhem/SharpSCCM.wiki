@@ -243,7 +243,7 @@ Number of Opal Installations=1
 
 ---
 
-# invoke client push
+# invoke client-push
 ### Description
 Force the primary site server to authenticate to an arbitrary destination via NTLM using each configured account and its domain computer account
 
