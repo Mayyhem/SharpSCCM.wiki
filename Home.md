@@ -28,7 +28,7 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 
 ### Domain/Server
 - Require SMB signing on all site systems (prevents relay to SMB)
-- Require LDAP signing and channel binding on domain controllers (prevents relay to LDAP)
+- Require LDAP signing or channel binding on domain controllers (prevents relay to LDAP)
 - Require Extended Protection for Authentication (EPA) on AD CS servers (prevents relay to HTTP)
 - Disable network access accounts in AD after ConfigMgr transition to Enhanced HTTP
 - Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
