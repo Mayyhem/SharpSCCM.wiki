@@ -29,13 +29,14 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 ### Domain/Server
 - Require SMB signing on all site systems (prevents relay to SMB)
 - Require LDAP signing and channel binding on domain controllers (prevents relay to LDAP)
+- Require Extended Protection for Authentication (EPA) on AD CS servers (prevents relay to HTTP)
 - Disable network access accounts in AD after ConfigMgr transition to Enhanced HTTP
 - Disable SeMachineAccountPrivilege/MachineAccountQuota for non-admin users to prevent them from adding computers to the domain
 - Remove Extended Rights assignment from users who do not require this permission (prevents GetLAPSPassword for created accounts)
 - Move from legacy LAPS to Windows LAPS in Azure with password encryption enabled
 
 ### Database
-- Require Extended Protection for MSSQL on the site database (prevents relay to MSSQL)
+- Require Extended Protection for Authentication (EPA) on the site database (prevents relay to MSSQL)
 - Don't link other databases to your site database, especially with DBA privileges
 - Set strong passwords for DBA accounts that are unique to each site database
 
