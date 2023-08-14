@@ -6,7 +6,8 @@ SharpSCCM is a post-exploitation tool designed to leverage Microsoft Endpoint Co
 - [Requesting NTLM authentication from SCCM clients](https://posts.specterops.io/relaying-ntlm-authentication-from-sccm-clients-7dccb8f92867) for lateral movement
 - [Credential gathering (Network Access Accounts)](https://posts.specterops.io/the-phantom-credentials-of-sccm-why-the-naa-wont-die-332ac7aa1ab9) by Duane Michael [@subat0mik](https://twitter.com/subat0mik)
 - [Requesting and Unobfuscating NAAs](https://blog.xpnsec.com/unobfuscating-network-access-accounts/) by Adam Chester [@\_xpn\_](https://twitter.com/_xpn_)
-- Functionality to abuse newly discovered attack primitives for [coercing NTLM authentication from SCCM servers](https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a) in sites where automatic site-wide client push installation is enabled, which can allow [takeover of SCCM](https://posts.specterops.io/sccm-site-takeover-via-automatic-client-push-installation-f567ec80d5b1).
+- Functionality to abuse newly discovered attack primitives for [coercing NTLM authentication from SCCM servers](https://posts.specterops.io/coercing-ntlm-authentication-from-sccm-e6e23ea8260a) in sites where automatic site-wide client push installation is enabled, which can allow [takeover of SCCM](https://posts.specterops.io/sccm-site-takeover-via-automatic-client-push-installation-f567ec80d5b1)
+- CMPivot query execution via the AdminService API
 
 This tool can be used to demonstrate the impact of configuring SCCM without the [recommended security settings](https://docs.microsoft.com/en-us/mem/configmgr/core/clients/deploy/plan/security-and-privacy-for-clients).
 
@@ -68,6 +69,10 @@ For debugging, I share a directory in GW1 that is accessible from my host runnin
 Research is ongoing to add SharpSCCM features to:
 - execute SharpSCCM actions in environments that require PKI certificates
 - escalate privileges from local administrator on site servers to SCCM Full Administrator
+
+### Videos/Talks
+- [Black Hat USA Arsenal 2022](https://www.youtube.com/watch?v=19F_Io1Tykg)
+- [Black Hat USA Arsenal 2023](https://www.youtube.com/watch?v=uyI5rgR0D-s)
 
 # Supporters
 The time I'm able to spend researching, developing, and improving SharpSCCM would not be possible without [SpecterOps's](https://www.specterops.io/) sponsorship of the project as part of their commitment to transparency and support for open-source development. I'm immensely grateful for their guidance and support.
