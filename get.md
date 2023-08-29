@@ -1175,3 +1175,47 @@ WindowsNTDomain: APERTURE
 -----------------------------------
 [+] Completed execution in 00:00:00.8389530
 ```
+
+---
+
+# get site-info
+### Description
+Get information about the site, including the site server name, from a domain controller via LDAP
+  
+### Requirements
+Permitted security roles:
+  - DOMAIN\Authenticated Users
+
+### Usage
+```
+  SharpSCCM_merged get site-info [options]
+
+Options:
+  -d, --domain <domain>                       The FQDN of the Active Directory domain to get information from (e.g.,
+                                              "aperture.local")
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
+                                              to (default: the current management point of the client running
+                                              SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
+                                              client running SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  --no-banner                                 Do not display banner in command output
+  -?, -h, --help                              Show help and usage information
+```
+### Examples
+Query LDAP for principals with Full Control of the System Management container (likely site servers):
+```
+.\SharpSCCM_merged.exe get site-info -d mayyhem.local
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |    @_Mayyhem
+
+[!] Found 2 computer account(s) with GenericAll permission on the System Management container:
+
+      MAYYHEM\SITE-SERVER$
+      MAYYHEM\CAS$
+
+[+] These systems are likely to be ConfigMgr site servers
+[+] Completed execution in 00:00:00.2967762
+```
