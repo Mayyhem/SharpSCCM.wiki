@@ -70,6 +70,7 @@ For debugging, I share a directory in GW1 that is accessible from my host runnin
 - [Relaying NTLM Authentication from SCCM Clients](https://medium.com/specter-ops-posts/relaying-ntlm-authentication-from-sccm-clients-7dccb8f92867)
 - [SCCM Site Takeover via Automatic Client Push Installation](https://medium.com/specter-ops-posts/sccm-site-takeover-via-automatic-client-push-installation-f567ec80d5b1)
 - [SCCM Hierarchy Takeover](https://posts.specterops.io/sccm-hierarchy-takeover-41929c61e087)
+- [Hierarchy Takeover without SOCKS](https://twitter.com/_Mayyhem/status/1700602445603209236)
 
 Research is ongoing to add SharpSCCM features to:
 - execute SharpSCCM actions in environments that require PKI certificates
