@@ -66,6 +66,8 @@ You could also consider deploying a lab in Azure using a [template](https://lear
 For debugging, I share a directory in GW1 that is accessible from my host running Visual Studio, execute the Visual Studio Remote Debugger on GW1, configure a post-build job to copy the solution files to the share on GW1, and configure Visual Studio to remote debug on GW1. 
 
 # Research
+- [SCCM Hierarchy Takeover](https://posts.specterops.io/sccm-hierarchy-takeover-41929c61e087)
+
 Research is ongoing to add SharpSCCM features to:
 - execute SharpSCCM actions in environments that require PKI certificates
 - escalate privileges from local administrator on site servers to SCCM Full Administrator
