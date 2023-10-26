@@ -82,7 +82,7 @@ Options:
 ```
 
 ### Examples
-Query the current management point for applications with names containing "app01":
+Query the SMS Provider (default: check if the current management point is one) for applications with names containing "app01":
 ```
 .\SharpSCCM.exe get applications -n app01
 
@@ -147,7 +147,7 @@ Options:
 ```
 
 ### Examples
-Query the SMS Provider (if current management point is one) for a list of classes in the default location, `root\SMS\site_<sitecode>`:
+Query the SMS Provider (default: check if the current management point is one) for a list of classes in the default location, `root\SMS\site_<sitecode>`:
 ```
 .\SharpSCCM.exe get classes
 
@@ -188,7 +188,7 @@ SMS_Admin
 # get class-instances
 
 ### Description
-Get information on WMI class instances from a management point
+Get information on WMI class instances from an SMS Provider
 
 ### Requirements
 Permitted security roles:
@@ -202,34 +202,29 @@ Arguments:
   <wmi-class>  The WMI class to query (e.g., "SMS_R_System")
 
 Options:
-  -c, --count                                 Returns the number of rows that match the
-                                              specified criteria
-  -n, --wmi-namespace <wmi-namespace>         The WMI namespace to query (default:
-                                              "root\SMS\site_<site-code>")
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
-                                              returned by the query (e.g., "Name DESC")
-                                              (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query
-                                              (e.g., "-p Name -p LastLogonUserName"
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
-                                              returned by the query (e.g.,
-                                              "LastLogonUserName='cave.johnson'" or
-                                              "LastLogonUserName LIKE '%cave%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect
-                                              to the specified server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -n, --wmi-namespace <wmi-namespace>      The WMI namespace to query (default: "root\SMS\site_<site-code>")
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "Name DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p
+                                           LastLogonUserName"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "LastLogonUserName='cave.johnson'" or
+                                           "LastLogonUserName LIKE '%cave%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
-Query the current management point for the `Name` and `LastLogonUserName` properties for instances of the `SMS_R_System` class where `LastLogonUserName` contains "cave":
+Query the SMS Provider (default: check if the current management point is one) for the `Name` and `LastLogonUserName` properties for instances of the `SMS_R_System` class where `LastLogonUserName` contains "cave":
 ```
 .\SharpSCCM.exe get class-instances SMS_R_System -p "Name" -p "LastLogonUserName" -w "LastLogonUserName LIKE '%cave%'"
 
@@ -257,7 +252,7 @@ Name: CAVE-JOHNSON-PC
 # get class-properties
 
 ### Description
-Get all properties of a specified WMI class from a management point
+Get all properties of a specified WMI class from an SMS Provider
 
 ### Requirements
 Permitted security roles:
@@ -271,21 +266,19 @@ Arguments:
   <wmi-class>  The WMI class to query (e.g., "SMS_R_System")
 
 Options:
-  -n, --wmi-namespace <wmi-namespace>         The WMI namespace to query (default:
-                                              "root\SMS\site_<site-code>")
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -n, --wmi-namespace <wmi-namespace>  The WMI namespace to query (default: "root\SMS\site_<site-code>")
+  -sc, --site-code <site-code>         The three character site code (e.g., PS1) (default: the site code of
+                                       the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 
 ### Examples
-Query the current management point for the property names for the `SMS_Admin` class:
+Query the SMS Provider (default: check if the current management point is one) for the property names for the `SMS_Admin` class:
 ```
 .\SharpSCCM.exe get class-properties SMS_Admin
 
@@ -332,7 +325,7 @@ SourceSite (String)
 # get collections
 
 ### Description
-Get information on collections from a management point via WMI
+Get information on collections from an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -343,38 +336,33 @@ Permitted security roles:
   SharpSCCM get collections [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the
-                                              specified criteria
-  -i, --id <id>                               A string to search for in collection CollectionIDs
-                                              (returns all collections where the CollectionID
-                                              contains the provided string)
-  -n, --name <name>                           A string to search for in collection names
-                                              (returns all collections where the collections
-                                              name contains the provided string)
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
-                                              returned by the query (e.g., "Name DESC")
-                                              (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query
-                                              (e.g., "-p Name -p MemberCount"
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
-                                              returned by the query (e.g., "Name='collection0'"
-                                              or "Name LIKE '%collection%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect
-                                              to the specified server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -i, --id <id>                            A string to search for in collection CollectionIDs (returns all
+                                           collections where the CollectionID contains the provided string)
+  -n, --name <name>                        A string to search for in collection names (returns all
+                                           collections where the collections name contains the provided
+                                           string)
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "Name DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p
+                                           MemberCount"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "Name='collection0'" or "Name LIKE '%collection%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 
 ### Examples
-Query the current management point for the collection with the CollectionID "PS100058":
+Query the SMS Provider (default: check if the current management point is one) for the collection with the CollectionID "PS100058":
 ```
 .\SharpSCCM.exe get collections -i PS100058
 
@@ -409,7 +397,7 @@ Name: user_be8dcf93-fcc6-4715-9e66-9828efe60cab
 # get collection-members
 
 ### Description
-Get the members of a specified collection from a management point via WMI
+Get the members of a specified collection from an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -420,43 +408,37 @@ Permitted security roles:
   SharpSCCM get collection-members [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the
-                                              specified criteria
-  -d, --device <device>                       The name of the device to get collection
-                                              membership for (returns all collection members
-                                              where the name contains the provided string)
-  -i, --collection-id <collection-id>         The CollectionID of the collection to get members
-                                              for
-  -n, --collection-name <collection-name>     The name of the collection to get members for
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
-                                              returned by the query (e.g., "Name DESC")
-                                              (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query
-                                              (e.g., "-p Name -p IsActive"
-  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to get
-                                              applicable rules for
-  -u, --user <user>                           The UniqueUserName of the user to get collection
-                                              membership for (e.g., "APERTURE\cave.johnson")
-                                              (returns all collection members where the name
-                                              contains the provided string)
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
-                                              returned by the query (e.g., "IsActive='True'" or
-                                              "Name LIKE '%cave-johnson%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect
-                                              to the specified server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -d, --device <device>                    The name of the device to get collection membership for (returns
+                                           all collection members where the name contains the provided
+                                           string)
+  -i, --collection-id <collection-id>      The CollectionID of the collection to get members for
+  -n, --collection-name <collection-name>  The name of the collection to get members for
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "Name DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p
+                                           IsActive"
+  -r, --resource-id <resource-id>          The unique ResourceID of the device or user to get applicable
+                                           rules for
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -u, --user <user>                        The UniqueUserName of the user to get collection membership for
+                                           (e.g., "APERTURE\cave.johnson") (returns all collection members
+                                           where the name contains the provided string)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "IsActive='True'" or "Name LIKE '%cave-johnson%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
-Query the current management point for members of the collection named "USERS":
+Query the SMS Provider (default: check if the current management point is one) for members of the collection named "USERS":
 ```
 .\SharpSCCM.exe get collection-members -n USERS
 
@@ -493,7 +475,7 @@ SMSID: APERTURE\clientinstall
 
 # get collection-rules
 ### Description
-Get the rules that are evaluated to add members to a collection from a management point via WMI
+Get the rules that are evaluated to add members to a collection from an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -504,27 +486,24 @@ Permitted security roles:
 SharpSCCM get collection-rules [options]
 
 Options:
-  -d, --device <device>                       The name of the device to get applicable rules for
-  -i, --collection-id <collection-id>         The CollectionID of the collection to get
-                                              applicable rules for
-  -n, --collection-name <collection-name>     The name of the collection to get applicable rules
-                                              for
-  -u, --user <user>                           The UniqueUserName of the user to get applicable
-                                              rules for (e.g., "APERTURE\cave.johnson")
-  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to get
-                                              applicable rules for
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -d, --device <device>                    The name of the device to get applicable rules for
+  -i, --collection-id <collection-id>      The CollectionID of the collection to get applicable rules for
+  -n, --collection-name <collection-name>  The name of the collection to get applicable rules for
+  -r, --resource-id <resource-id>          The unique ResourceID of the device or user to get applicable
+                                           rules for
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -u, --user <user>                        The UniqueUserName of the user to get applicable rules for (e.g.,
+                                           "APERTURE\cave.johnson")
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
-Query the current management point for collection rules applicable to the device `CAVE-JOHNSON-PC`:
+Query the SMS Provider (default: check if the current management point is one) for collection rules applicable to the device `CAVE-JOHNSON-PC`:
 ```
 .\SharpSCCM.exe get collection-rules -d CAVE-JOHNSON-PC
 
@@ -620,7 +599,7 @@ IncludeCollectionID: PS10005B
 # get deployments
 
 ### Description
-Get information on deployments from a management point via WMI
+Get information on deployments from an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -637,35 +616,30 @@ Permitted security roles:
 SharpSCCM get deployments [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the
-                                              specified criteria
-  -n, --name <name>                           A string to search for in deployment names
-                                              (returns all deployments where the name contains
-                                              the provided string)
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
-                                              returned by the query (e.g., "Name DESC")
-                                              (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query
-                                              (e.g., "-p Name -p MemberCount"
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
-                                              returned by the query (e.g., "Name='collection0'"
-                                              or "Name LIKE '%collection%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect
-                                              to the specified server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -n, --name <name>                        A string to search for in deployment names (returns all
+                                           deployments where the name contains the provided string)
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "Name DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p
+                                           MemberCount"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "Name='collection0'" or "Name LIKE '%collection%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 
 ### Examples
-Query the current management point for a list of all deployments:
+Query the SMS Provider (default: check if the current management point is one) for a list of all deployments:
 ```
 .\SharpSCCM.exe get deployments
 
@@ -704,7 +678,7 @@ UserUIExperience: False
 # get devices
 
 ### Description
-Get information on devices from a management point via WMI
+Get information on devices from an SMS Provider via WMI
   
 ### Requirements
 Permitted security roles:
@@ -715,42 +689,36 @@ Permitted security roles:
 SharpSCCM get devices [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the
-                                              specified criteria
-  -n, --name <name>                           A string to search for in device names (returns
-                                              all devices where the device name contains the
-                                              provided string)
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
-                                              returned by the query (e.g., "Name DESC")
-                                              (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query
-                                              (e.g., "-p Name -p LastLogonUserName"
-  -u, --last-user <last-user>                 Get information on devices where a specific user
-                                              was the last to log in (matches exact string
-                                              provided) (note: output reflects the last user
-                                              logon at the point in time the last heartbeat DDR
-                                              and hardware inventory was sent to the management
-                                              point and may not be accurate)
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
-                                              returned by the query (e.g.,
-                                              "LastLogonUserName='cave.johnson'" or
-                                              "LastLogonUserName LIKE '%cave%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect
-                                              to the specified server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -n, --name <name>                        A string to search for in device names (returns all devices where
+                                           the device name contains the provided string)
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "Name DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p
+                                           LastLogonUserName"
+  -u, --last-user <last-user>              Get information on devices where a specific user was the last to
+                                           log in (matches exact string provided) (note: output reflects the
+                                           last user logon at the point in time the last heartbeat DDR and
+                                           hardware inventory was sent to the management point and may not
+                                           be accurate)
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "LastLogonUserName='cave.johnson'" or
+                                           "LastLogonUserName LIKE '%cave%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 
 ### Examples
-Query the current management point for the NetBIOS name and timestamp of last logon for devices where the name of the last user to log on contains "cave.johnson":
+Query the SMS Provider (default: check if the current management point is one) for the NetBIOS name and timestamp of last logon for devices where the name of the last user to log on contains "cave.johnson":
 ```
 .\SharpSCCM.exe get devices -p LastLogonTimestamp -p LastLogonUserName -p NetbiosName -u cave.johnson
 
@@ -778,7 +746,7 @@ NetbiosName: CAVE-JOHNSON-PC
 
 # get primary-users
 ### Description
-Get information on primary users set for devices from a management point via WMI
+Get information on primary users set for devices from an SMS Provider via WMI
   
 ### Requirements
 Permitted security roles:
@@ -793,35 +761,29 @@ Permitted security roles:
 SharpSCCM get primary-users [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the
-                                              specified criteria
-  -d, --device <device>                       A specific device to search for (returns the
-                                              primary user for the device matching the exact
-                                              string provided)
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data
-                                              returned by the query (e.g., "ResourceID DESC")
-                                              (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query
-                                              (e.g., "-p ResourceName -p UniqueUserName"
-  -u, --user <user>                           A specific user to search for (returns all devices
-                                              where the primary user name contains the provided
-                                              string)
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data
-                                              returned by the query (e.g.,
-                                              "UniqueUserName='APERTURE\cave.johnson'" or
-                                              "UniqueUserName LIKE '%cave.johnson%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect
-                                              to the specified server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -d, --device <device>                    A specific device to search for (returns the primary user for the
+                                           device matching the exact string provided)
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "ResourceID DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p
+                                           ResourceName -p UniqueUserName"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -u, --user <user>                        A specific user to search for (returns all devices where the
+                                           primary user name contains the provided string)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "UniqueUserName='APERTURE\cave.johnson'" or
+                                           "UniqueUserName LIKE '%cave.johnson%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 
 ### Examples
