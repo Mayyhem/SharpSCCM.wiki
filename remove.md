@@ -1,19 +1,22 @@
 # Using the "remove" Command Group
-This documentation was last updated on 2/15/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the --help option for each command for the most up-to-date usage information.
+This documentation was last updated on 10/26/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 # Description
-A group of commands that deletes objects by contacting a management point via WMI
+A group of commands that deletes objects by contacting an SMS Provider via WMI
 
 # Usage
 ```
 SharpSCCM remove [command] [options]
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 
 # Subcommands
@@ -31,7 +34,7 @@ Commands:
 
 # remove application
 ### Description
-Delete a specified application by contacting a management point via WMI
+Delete a specified application by contacting an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -48,11 +51,14 @@ Arguments:
   <name>  The LocalizedDisplayName of the application to delete
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
 Remove the application named `app01`:
@@ -79,7 +85,7 @@ Remove the application named `app01`:
 
 # remove collection
 ### Description
-Delete a specified collection by contacting a management point via WMI
+Delete a specified collection by contacting an SMS Provider via WMI
     
 ### Requirements
 Permitted security roles:
@@ -94,13 +100,16 @@ Permitted security roles:
 SharpSCCM remove collection [options]
 
 Options:
-  -i, --collection-id <collection-id>         The CollectionID of the collection to remove (e.g., "PS100020"
-  -n, --collection-name <collection-name>     The name of the collection to remove
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -i, --collection-id <collection-id>      The CollectionID of the collection to remove (e.g., "PS100020"
+  -n, --collection-name <collection-name>  The name of the collection to remove
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -sc, --site-code <site-code>             The three character site code (e.g., "PS1") (default: the site
+                                           code of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
 Remove the collection with CollectionID `PS10005D`:
@@ -127,8 +136,8 @@ Remove the collection with CollectionID `PS10005D`:
 
 # remove collection-member
 ### Description
-Remove a device from a collection by by contacting a management point via WMI and adding a collection rule to explicitly exclude it
-    
+Remove a device from a collection by by contacting an SMS Provider via WMI and adding a collection rule to explicitly exclude it    
+
 ### Requirements
 Permitted security roles:
   - Full Administrator
@@ -142,20 +151,28 @@ Permitted security roles:
 SharpSCCM remove collection-member [options]
 
 Options:
-  -d, --device <device>                       The name of the device to exclude from the specified collection
-  -i, --collection-id <collection-id>         The CollectionID of the collection to exclude the resource from (e.g., "PS100020"
-  -n, --collection-name <collection-name>     The name of the collection to exclude the specified device or user from
-  -t, --collection-type <device|user>         The type of the collection ("device" or "user")
-  -u, --user <user>                           The UniqueUserName of the user to exclude from the specified collection, including escaped backslashes (e.g.,
-                                              "APERTURE\\cave.johnson")
-  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to exclude from the specified collection
-  -w, --wait-time <wait-time>                 The time (in seconds) to wait for the excluded collection to populate before displaying updated collection members (default:
-                                              15 seconds)
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -d, --device <device>                    The name of the device to exclude from the specified collection
+  -i, --collection-id <collection-id>      The CollectionID of the collection to exclude the resource from
+                                           (e.g., "PS100020"
+  -n, --collection-name <collection-name>  The name of the collection to exclude the specified device or
+                                           user from
+  -t, --collection-type <device|user>      The type of the collection ("device" or "user")
+  -u, --user <user>                        The UniqueUserName of the user to exclude from the specified
+                                           collection, including escaped backslashes (e.g.,
+                                           "APERTURE\\cave.johnson")
+  -r, --resource-id <resource-id>          The unique ResourceID of the device or user to exclude from the
+                                           specified collection
+  -w, --wait-time <wait-time>              The time (in seconds) to wait for the excluded collection to
+                                           populate before displaying updated collection members (default:
+                                           15 seconds)
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -sc, --site-code <site-code>             The three character site code (e.g., "PS1") (default: the site
+                                           code of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
 Remove the `CAVE-JOHNSON-PC` device from the `devicecollection` collection by adding a collection rule to explicitly exclude it:
@@ -194,7 +211,7 @@ Remove the `CAVE-JOHNSON-PC` device from the `devicecollection` collection by ad
 
 # remove collection-rule
 ### Description
-Remove a device from a collection rule by contacting a management point via WMI
+Remove a device from a collection rule by contacting an SMS Provider via WMI (currently supports Query type rules only)
     
 ### Requirements
 Permitted security roles:
@@ -209,12 +226,17 @@ Permitted security roles:
 SharpSCCM remove collection-rule [options]
 
 Options:
-  -i, --collection-id <collection-id> (REQUIRED)  The CollectionID of the collection to remove the resource from (e.g., "PS100020")
-  -q, --query-id <query-id> (REQUIRED)            The QueryID of the rule to remove from the specified collection
-  -mp, --management-point <management-point>      The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current
-                                                  management point of the client running SharpSCCM)
-  -sc, --site-code <site-code>                    The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
+  -i, --collection-id <collection-id> (REQUIRED)  The CollectionID of the collection to remove the resource
+                                                  from (e.g., "PS100020")
+  -q, --query-id <query-id> (REQUIRED)            The QueryID of the rule to remove from the specified
+                                                  collection
+  -sms, --sms-provider <sms-provider>             The IP address, FQDN, or NetBIOS name of the SMS Provider
+                                                  to connect to (default: the current management point of
+                                                  the client running SharpSCCM)
+  -sc, --site-code <site-code>                    The three character site code (e.g., "PS1") (default: the
+                                                  site code of the client running SharpSCCM)
   --debug                                         Print debug messages for troubleshooting
+  --no-banner                                     Do not display banner in command output
   -?, -h, --help                                  Show help and usage information
 ```
 ### Examples
@@ -247,7 +269,7 @@ RuleName: mycat
 
 # remove deployment
 ### Description
-Delete a deployment of a specified application to a specified collection by contacting a management point via WMI
+Delete a deployment of a specified application to a specified collection by contacting an SMS Provider via WMI
     
 ### Requirements
 Permitted security roles:
@@ -264,11 +286,14 @@ Arguments:
   <name>  The exact AssignmentName of the deployment
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
 Remove the deployment with an `AssignmentName` equal to `app01_PS10004C_Install`:
@@ -295,7 +320,7 @@ Remove the deployment with an `AssignmentName` equal to `app01_PS10004C_Install`
 
 # remove device
 ### Description
-Remove a device from SCCM by contacting a management point via WMI
+Remove a device from SCCM by contacting an SMS Provider via WMI
     
 ### Requirements
 Permitted security roles:
@@ -312,11 +337,14 @@ Arguments:
   <guid>  The GUID of the device to remove (e.g., "GUID:AB424B0D-F582-4020-AA26-71D32EA07683"
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
 Remove the device with SMS ID `GUID:001B2EE1-AE95-4146-AE7B-5928F1E4F396`:
