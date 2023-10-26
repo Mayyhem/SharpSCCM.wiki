@@ -1,20 +1,18 @@
 # Using the "get" Command Group
-This documentation was last updated on 2/13/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+This documentation was last updated on 10/26/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
-A group of commands that fetch objects from a management point via WMI or HTTP(S)
+A group of commands that fetch objects from SMS Providers via WMI, management points via HTTP(S), or domain controllers via LDAP
 
 ### Usage
 ```
 SharpSCCM get [command] [options]
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
   -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
                                               client running SharpSCCM)
   --debug                                     Print debug messages for troubleshooting
+  --no-banner                                 Do not display banner in command output
   -?, -h, --help                              Show help and usage information
 ```
 
@@ -30,8 +28,9 @@ Options:
   deployments                   Get information on deployments from a management point via WMI
   devices                       Get information on devices from a management point via WMI
   primary-users                 Get information on primary users set for devices from a management point via WMI
-  naa, secrets                  Request the machine policy from a management point via HTTP to obtain credentials for
-                                network access accounts, collection variables, and task sequences
+  resource-id                   Get the resourceID for a username or device from an SMS Provider via WMI
+  naa, secrets                  Request the machine policy from a management point via HTTP to obtain credentials for network access accounts, collection variables, and task sequences
+  site-info                     Get information about the site, including the site server name, from a domain controller via LDAP
   site-push-settings            Get automatic client push installation settings from a management point via WMI
   software                      Query a management point for distribution point content locations
   users                         Get information on users from a management point via WMI
@@ -42,7 +41,7 @@ Options:
 # get applications
 
 ### Description
-Get information on applications from a management point via WMI
+Get information on applications from an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -59,26 +58,27 @@ Permitted security roles:
   SharpSCCM get applications [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the specified criteria
-  -n, --name <name>                           A string to search for in application names (returns all applications
-                                              where the name contains the provided string
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data returned by the query (e.g.,
-                                              "ResourceID DESC") (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query (e.g., "-p CI_ID -p
-                                              LocalizedDisplayName"
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data returned by the query
-                                              (e.g., "LocalizedDisplayName='app0'" or "LocalizedDisplayName LIKE
-                                              '%app%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect to the specified
-                                              server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
-                                              client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -n, --name <name>                        A string to search for in application names (returns all
+                                           applications where the name contains the provided string
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "ResourceID DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p CI_ID
+                                           -p LocalizedDisplayName"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query (e.g., "LocalizedDisplayName='app0'" or
+                                           "LocalizedDisplayName LIKE '%app%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 
 ### Examples
