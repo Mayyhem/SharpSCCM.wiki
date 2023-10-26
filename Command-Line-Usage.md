@@ -6,12 +6,12 @@ All commands and subcommands have a help page that is automatically generated us
 # Subcommands
 ```
   exec    Execute a command, binary, or script on a client or request NTLM authentication from a client
-  get     A group of commands that fetch objects from a management point via WMI or HTTP(S)
-  invoke  A group of commands that execute actions on a management point
+  get     A group of commands that fetch objects from SMS Providers via WMI, management points via HTTP(S), or domain controllers via LDAP
+  invoke  A group of commands that execute actions on an SMS Provider
   local   A group of commands to interact with the local workstation/server
-  new     A group of commands that create new objects by contacting a management point via WMI or HTTP(S)
-  remove  A group of commands that deletes objects by contacting a management point via WMI
+  new     A group of commands that create new objects by contacting an SMS Provider via WMI
+  remove  A group of commands that deletes objects by contacting an SMS Provider via WMI
 ```
 
 # Required Arguments
-The `server` and `sitecode` arguments are no longer required. By default, SharpSCCM will use the current management point of the client device it is executed from.
+The `server` and `sitecode` arguments are no longer required. By default, SharpSCCM will use the current management point of the client device it is executed from. However, much of the functionality relies on the SMS Provider role, which may be hosted separately from management points. This role is installed on the primary site server by default. You can use the `SharpSCCM get site-info` to identify potential site servers.
