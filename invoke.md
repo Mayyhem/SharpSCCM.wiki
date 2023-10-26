@@ -1,25 +1,28 @@
 # Using the "invoke" Command Group
 
 ### Description
-A group of commands that execute actions on a management point
+A group of commands that execute actions on an SMS Provider
 
 ### Usage
+```
 SharpSCCM invoke [command] [options]
 
 Options:
-```
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 
 ### Subcommands
 ```
   admin-service  Invoke an arbitrary CMPivot query against a collection of clients or a single client via AdminService
   client-push    Force the primary site server to authenticate to an arbitrary destination via NTLM using each configured account and its domain computer account
-  query <query>  Execute a given WQL query on a management point or other server
+  query <query>  Execute a given WQL query on an SMS Provider or other server
   update         Force clients to check for updates and execute any new applications that are available
 ```
 
@@ -36,33 +39,36 @@ Options:
 
 ### Usage
 ```
-  SharpSCCM_merged invoke admin-service [options]
+SharpSCCM invoke admin-service [options]
 
 Options:
-  -q, --query <query>                         The query you want to execute against a collection of clients or single
-                                              client (e.g., --query "IPConfig")
-  -i, --collection-id <collection-id>         The collectionId to point the query to. (e.g., SMS00001 for all systems
-                                              collection)
-  -r, --resource-id <resource-id>             The unique ResourceID of the device to point the query to. Please see
-                                              command "get resourceId" to retrieve the ResourceID for a user or device
-  -d, --delay <delay>                         Seconds between requests when checking for results from the API,(e.g.,
-                                              --delay 5) (default: requests are made every 5 seconds)
-  -re, --retries <retries>                    The total number of attempts to check for results from the API before a
-                                              timeout is thrown.
-                                               (e.g., --timeout 5) (default: 5 attempts will be made before a timeout
-  -j, --json                                  Get JSON output
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of
-                                              the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -q, --query <query>                  The query you want to execute against a collection of clients or
+                                       single client (e.g., --query "IPConfig")
+  -i, --collection-id <collection-id>  The collectionId to point the query to. (e.g., SMS00001 for all
+                                       systems collection)
+  -r, --resource-id <resource-id>      The unique ResourceID of the device to point the query to. Please see
+                                       command "get resourceId" to retrieve the ResourceID for a user or
+                                       device
+  -d, --delay <delay>                  Seconds between requests when checking for results from the
+                                       API,(e.g., --delay 5) (default: requests are made every 5 seconds)
+  -re, --retries <retries>             The total number of attempts to check for results from the API before
+                                       a timeout is thrown.
+                                        (e.g., --timeout 5) (default: 5 attempts will be made before a
+                                       timeout
+  -j, --json                           Get JSON output
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
-Get members of the local Administrators group from a specified device:
+Get members of the local Administrators group from a device with resourceID 16777274
 ```
-.\SharpSCCM_merged.exe invoke admin-service -q "Administrators" -r 16777274
+.\SharpSCCM.exe invoke admin-service -q "Administrators" -r 16777274
 
   _______ _     _ _______  ______  _____  _______ _______ _______ _______
   |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
@@ -147,7 +153,7 @@ Device                        : CAVE-JOHNSON-PC
 
 Get logon events for the last 8 hours from a specified device and display the output in JSON format:
 ```
-.\SharpSCCM_merged.exe invoke admin-service -q "EventLog('Security',8h) | where EventID == 4624 | order by DateTime desc" -r 16777274 -j
+.\SharpSCCM.exe invoke admin-service -q "EventLog('Security',8h) | where EventID == 4624 | order by DateTime desc" -r 16777274 -j
 
   _______ _     _ _______  ______  _____  _______ _______ _______ _______
   |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
@@ -252,23 +258,29 @@ Force the primary site server to authenticate to an arbitrary destination via NT
 - Fallback to NTLM authentication is not explicitly disabled (default)
 - PKI certificates are not required for client authentication (default)
 
-
 ### Usage
 ```
 SharpSCCM invoke client-push [options]
 
 Options:
-  -a, --as-admin                              Connect to the server via WMI rather than HTTP to force authentication (requires Full Administrator access and device record
-                                              for target)
-  -c, --certificate <certificate>             The encoded X509 certificate blob to use that corresponds to a previously registered device
-  -i, --client-id <client-id>                 The SMS client GUID to use that corresponds to a previously registered device and certificate
-  -t, --target <target>                       The NetBIOS name, IP address, or if WebClient is enabled on the site server, the IP address and port (e.g.,
-                                              "192.168.1.1@8080") of the relay/capture server (default: the machine running SharpSCCM)
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -a, --as-admin                       Connect to the server via WMI rather than HTTP to force
+                                       authentication (requires Full Administrator access and device record
+                                       for target)
+  -c, --certificate <certificate>      The encoded X509 certificate blob to use that corresponds to a
+                                       previously registered device
+  -i, --client-id <client-id>          The SMS client GUID to use that corresponds to a previously
+                                       registered device and certificate
+  -t, --target <target>                The NetBIOS name, IP address, or if WebClient is enabled on the site
+                                       server, the IP address and port (e.g., "192.168.1.1@8080") of the
+                                       relay/capture server (default: the machine running SharpSCCM)
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
 Create a new device record and data discovery record with the NetBIOS name of the local machine to coerce NTLMv2 authentication from the primary site server's client push installation accounts and computer account:
@@ -315,7 +327,7 @@ Create a new device record and data discovery record with the NetBIOS name of th
 # invoke query 
 
 ### Description
-Execute a given WQL query on a management point or other server
+Execute a given WQL query on an SMS Provider or other server
   
 ### Requirements
 Permitted security roles:
@@ -329,15 +341,18 @@ Arguments:
   <query>  The WQL query to execute
 
 Options:
-  -n, --wmi-namespace <wmi-namespace>         The WMI namespace to query (default: "root\SMS\site_<site-code>")
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -n, --wmi-namespace <wmi-namespace>  The WMI namespace to query (default: "root\SMS\site_<site-code>")
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
-Execute the WQL query `SELECT * FROM SMS_Admin` on the current management point in the `root\SMS\site_<sitecode>` WMI namespace:
+Execute the WQL query `SELECT * FROM SMS_Admin` on the SMS Provider (default: check if the current management point is one) in the `root\SMS\site_<sitecode>` WMI namespace:
 ```
 .\SharpSCCM.exe invoke query "SELECT * FROM SMS_Admin"
 
@@ -420,18 +435,21 @@ Permitted security roles:
 SharpSCCM invoke update [options]
 
 Options:
-  -d, --device <device>                       The name of the device to force to update
-  -i, --collection-id <collection-id>         The CollectionID of the collection to force to update
-  -p, --policy-type <machine|user>            The type of policy to update (default: "machine")
-  -n, --collection-name <collection-name>     The name of the collection to force to update
-  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to force to update
-  -t, --collection-type <device|user>         The type of the collection ("device" or "user")
-  -u, --user <user>                           The UniqueUserName of the user to force to update, including escaped backslashes (e.g., "APERTURE\\cave.johnson")
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default: the current management point of the
-                                              client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -d, --device <device>                    The name of the device to force to update
+  -i, --collection-id <collection-id>      The CollectionID of the collection to force to update
+  -p, --policy-type <machine|user>         The type of policy to update (default: "machine")
+  -n, --collection-name <collection-name>  The name of the collection to force to update
+  -r, --resource-id <resource-id>          The unique ResourceID of the device or user to force to update
+  -u, --user <user>                        The UniqueUserName of the user to force to update (e.g.,
+                                           "APERTURE\cave.johnson")
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -sc, --site-code <site-code>             The three character site code (e.g., "PS1") (default: the site
+                                           code of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
 Force all members of the collection with CollectionID `SMSDM003` to retrieve machine policy and execute any new applications available:
