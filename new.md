@@ -1,29 +1,31 @@
 # Using the "new" Command Group
-This documentation was last updated on 10/23/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+
+This documentation was last updated on 10/26/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
-A group of commands that create new objects by contacting a management point via WMI or HTTP(S)
+A group of commands that create new objects by contacting an SMS Provider via WMI
 
 ### Usage
 ```
   SharpSCCM new [command] [options]
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of
-                                              the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 
 ### Subcommands
 ```
-  application        Create an application by contacting a management point via WMI
-  collection         Create a collection of devices or users by contacting a management point via WMI
-  collection-member  Add a device to a collection by contacting a management point via WMI
-  deployment         Create an assignment to deploy an application to a collection by contacting a management via WMI
+  application        Create an application by contacting an SMS Provider via WMI
+  collection         Create a collection of devices or users by contacting an SMS Provider via WMI
+  collection-member  Add a device to a collection by contacting and SMS Provider via WMI
+  deployment         Create an assignment to deploy an application to a collection by contacting an SMS Provider via WMI 
   device             Create a new device record and obtain a reusable certificate for subsequent requests (experimental)
 ```
 
@@ -32,7 +34,7 @@ Options:
 # new application
 
 ### Description
-Create an application by contacting a management point via WMI
+Create an application by contacting an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -46,21 +48,22 @@ Permitted security roles:
   SharpSCCM new application [options]
 
 Options:
-  -n, --name <name> (REQUIRED)                The name of the new application
-  -p, --path <path> (REQUIRED)                The local or UNC path of the binary/script the application will execute
-                                              (e.g., "C:\Windows\System32\calc.exe",
-                                              "\\site-server.domain.com\Sources$\my.exe
-  -r, --run-as-user                           Execute the application in the context of the logged on user (default:
-                                              SYSTEM)
-  -s, --show                                  Show the application in the Configuration Manager console (default:
-                                              hidden)
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of
-                                              the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -n, --name <name> (REQUIRED)         The name of the new application
+  -p, --path <path> (REQUIRED)         The local or UNC path of the binary/script the application will
+                                       execute (e.g., "C:\Windows\System32\calc.exe",
+                                       "\\site-server.domain.com\Sources$\my.exe
+  -r, --run-as-user                    Execute the application in the context of the logged on user
+                                       (default: SYSTEM)
+  -s, --show                           Show the application in the Configuration Manager console (default:
+                                       hidden)
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 
 ### Examples
@@ -88,7 +91,7 @@ Create a new hidden application with the name `app01` that launches `calc.exe`:
 
 # new collection
 ### Description
-Create a collection of devices or users by contacting a management point via WMI
+Create a collection of devices or users by contacting an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -105,12 +108,13 @@ SharpSCCM new collection [options]
 Options:
   -n, --collection-name <collection-name> (REQUIRED)  The name of the new collection
   -t, --collection-type <device|user> (REQUIRED)      The type of collection to create ("device" or "user")
-  -mp, --management-point <management-point>          The IP address, FQDN, or NetBIOS name of the management point to
-                                                      connect to (default: the current management point of the client
-                                                      running SharpSCCM)
-  -sc, --site-code <site-code>                        The three character site code (e.g., "PS1") (default: the site
-                                                      code of the client running SharpSCCM)
+  -sms, --sms-provider <sms-provider>                 The IP address, FQDN, or NetBIOS name of the SMS
+                                                      Provider to connect to (default: the current
+                                                      management point of the client running SharpSCCM)
+  -sc, --site-code <site-code>                        The three character site code (e.g., "PS1") (default:
+                                                      the site code of the client running SharpSCCM)
   --debug                                             Print debug messages for troubleshooting
+  --no-banner                                         Do not display banner in command output
   -?, -h, --help                                      Show help and usage information
 ```
 ### Examples
@@ -136,7 +140,7 @@ Create a new device collection named "devicecollection":
 
 # new collection-member
 ### Description
-Add a device to a collection by contacting a management point via WMI
+Add a device to a collection by contacting and SMS Provider via WMI
  
 ### Requirements
 Permitted security roles:
@@ -151,23 +155,26 @@ Permitted security roles:
 SharpSCCM new collection-member [options]
 
 Options:
-  -d, --device <device>                       The name of the device to add to the specified collection
-  -i, --collection-id <collection-id>         The CollectionID of the collection to add the specified device or user to
-  -n, --collection-name <collection-name>     The name of the collection to add the specified device or user to
-  -r, --resource-id <resource-id>             The unique ResourceID of the device or user to add to the specified
-                                              collection
-  -t, --collection-type <device|user>         The type of the collection ("device" or "user")
-  -u, --user <user>                           The UniqueUserName of the user to add to the specified collection,
-                                              including escaped backslashes (e.g., "APERTURE\\cave.johnson")
-  -w, --wait-time <wait-time>                 The time (in seconds) to wait for the collection to populate before
-                                              displaying new collection members (default: 15 seconds)
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of
-                                              the client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -d, --device <device>                    The name of the device to add to the specified collection
+  -i, --collection-id <collection-id>      The CollectionID of the collection to add the specified device or
+                                           user to
+  -n, --collection-name <collection-name>  The name of the collection to add the specified device or user to
+  -r, --resource-id <resource-id>          The unique ResourceID of the device or user to add to the
+                                           specified collection
+  -t, --collection-type <device|user>      The type of the collection ("device" or "user")
+  -u, --user <user>                        The UniqueUserName of the user to add to the specified
+                                           collection, including escaped backslashes (e.g.,
+                                           "APERTURE\\cave.johnson")
+  -w, --wait-time <wait-time>              The time (in seconds) to wait for the collection to populate
+                                           before displaying new collection members (default: 15 seconds)
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -sc, --site-code <site-code>             The three character site code (e.g., "PS1") (default: the site
+                                           code of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
 Add the `CAVE-JOHNSON-PC` device to the `devicecollection` device collection:
@@ -197,7 +204,7 @@ Add the `CAVE-JOHNSON-PC` device to the `devicecollection` device collection:
 # new deployment
 
 ### Description
-Create an assignment to deploy an application to a collection by contacting a management via WMI
+Create an assignment to deploy an application to a collection by contacting an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -211,21 +218,20 @@ Permitted security roles:
 SharpSCCM new deployment [options]
 
 Options:
-  -a, --application-name <application-name>   The name of the application to deploy
-  (REQUIRED)
-  -c, --collection-name <collection-name>     The name of the collection to deploy the
-                                              application to
-  -i, --collection-id <collection-id>         The CollectionID of the collection to add the
-                                              specified device or user to
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1")
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -a, --application-name <application-name> (REQUIRED)  The name of the application to deploy
+  -c, --collection-name <collection-name>               The name of the collection to deploy the application
+                                                        to
+  -i, --collection-id <collection-id>                   The CollectionID of the collection to add the
+                                                        specified device or user to
+  -sms, --sms-provider <sms-provider>                   The IP address, FQDN, or NetBIOS name of the SMS
+                                                        Provider to connect to (default: the current
+                                                        management point of the client running SharpSCCM)
+  -sc, --site-code <site-code>                          The three character site code (e.g., "PS1")
+                                                        (default: the site code of the client running
+                                                        SharpSCCM)
+  --debug                                               Print debug messages for troubleshooting
+  --no-banner                                           Do not display banner in command output
+  -?, -h, --help                                        Show help and usage information
 ```
 
 ### Examples
@@ -263,17 +269,20 @@ PKI certificates are not required for client authentication (default)
 SharpSCCM new device [options]
 
 Options:
-  -n, --name <name> (REQUIRED)                The NetBIOS name, IP address, or IP address and port (e.g., "192.168.1.1@8080") of the
-                                              new device
-  -p, --password <password>                   The password for the specified computer account (required to get secrets)
-  -u, --username <username>                   The name of the computer account to register the new device record with, including the
-                                              trailing "$" (required to get secrets)
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect to (default:
-                                              the current management point of the client running SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of the client
-                                              running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -n, --name <name> (REQUIRED)         The NetBIOS name, IP address, or IP address and port (e.g.,
+                                       "192.168.1.1@8080") of the new device
+  -p, --password <password>            The password for the specified computer account (required to get
+                                       secrets)
+  -u, --username <username>            The name of the computer account to register the new device record
+                                       with, including the trailing "$" (required to get secrets)
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
+                                       of the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
 Using known computer account credentials, create a new device record named "NEWDEVICE" and a corresponding reusable self-signed certificate that allows secret policy retrieval:
