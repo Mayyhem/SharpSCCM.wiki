@@ -124,7 +124,7 @@ SourceSite: PS1
 # get classes
 
 ### Description
-Get a list of WMI classes from a management point
+Get a list of WMI classes from an SMS Provider
 
 ### Requirements
 Permitted security roles:
@@ -135,21 +135,19 @@ Permitted security roles:
   SharpSCCM get classes [options]
 
 Options:
-  -n, --wmi-namespace <wmi-namespace>         The WMI namespace to query (default:
-                                              "root\SMS\site_<site-code>")
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the
-                                              management point to connect to (default: the
-                                              current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1)
-                                              (default: the site code of the client running
-                                              SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -n, --wmi-namespace <wmi-namespace>  The WMI namespace to query (default: "root\SMS\site_<site-code>")
+  -sc, --site-code <site-code>         The three character site code (e.g., PS1) (default: the site code of
+                                       the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 
 ### Examples
-Query the current management point for a list of classes in the default location, `root\SMS\site_<sitecode>`:
+Query the SMS Provider (if current management point is one) for a list of classes in the default location, `root\SMS\site_<sitecode>`:
 ```
 .\SharpSCCM.exe get classes
 
