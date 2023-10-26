@@ -970,7 +970,7 @@ NetworkAccessPassword: <password>
 
 Use known machine account credentials to create a new device record and request policies containing encrypted secrets from the current management point:
 ```
-.\SharpSCCM.exe get secrets -r newdevice -u chell$ -p P@ssw0rd
+.\SharpSCCM.exe get secrets -r newdevice -u chell$ -p <password>
 
   _______ _     _ _______  ______  _____  _______ _______ _______ _______
   |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
@@ -1016,12 +1016,52 @@ NetworkAccessPassword: <password>
 
 [+] Completed execution in 00:00:05.9045603
 ```
+---
+
+# get site-info
+### Description
+Get information about the site, including the site server name, from a domain controller via LDAP
+  
+### Requirements
+Permitted security roles:
+  - DOMAIN\Authenticated Users
+
+### Usage
+```
+  SharpSCCM_merged get site-info [options]
+
+Options:
+  -d, --domain <domain>                       The FQDN of the Active Directory domain to get information from (e.g.,
+                                              "aperture.local")
+  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
+                                              client running SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  --no-banner                                 Do not display banner in command output
+  -?, -h, --help                              Show help and usage information
+```
+### Examples
+Query LDAP for principals with Full Control of the System Management container (likely site servers):
+```
+.\SharpSCCM_merged.exe get site-info -d mayyhem.local
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |    @_Mayyhem
+
+[!] Found 2 computer account(s) with GenericAll permission on the System Management container:
+
+      MAYYHEM\SITE-SERVER$
+      MAYYHEM\CAS$
+
+[+] These systems are likely to be ConfigMgr site servers
+[+] Completed execution in 00:00:00.2967762
+```
 
 ---
 
 # get site-push-settings
 ### Description
-Get automatic client push installation settings from a management point via WMI
+Get automatic client push installation settings from an SMS Provider via WMI
 
 ### Requirements
 Permitted security roles:
@@ -1032,16 +1072,17 @@ Permitted security roles:
 SharpSCCM get site-push-settings [options]
 
 Options:
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
-                                              client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
+                                       to (default: the current management point of the client running
+                                       SharpSCCM)
+  -sc, --site-code <site-code>         The three character site code (e.g., PS1) (default: the site code of
+                                       the client running SharpSCCM)
+  --debug                              Print debug messages for troubleshooting
+  --no-banner                          Do not display banner in command output
+  -?, -h, --help                       Show help and usage information
 ```
 ### Examples
-Get automatic client push installation settings from a management point via WMI:
+Get automatic client push installation settings from an SMS Provider via WMI
 ```
 .\SharpSCCM.exe get site-push-settings
 
@@ -1067,7 +1108,7 @@ Get automatic client push installation settings from a management point via WMI:
 
 # get users
 ### Description
-Get information on users from a management point via WMI
+Get information on users from an SMS Provider via WMI
   
 ### Requirements
 Permitted security roles:
@@ -1078,30 +1119,31 @@ Permitted security roles:
 SharpSCCM get users [options]
 
 Options:
-  -c, --count                                 Returns the number of rows that match the specified criteria
-  -n, --name <name>                           A user to search for (returns all users with names containing the
-                                              provided string)
-  -o, --order-by <order-by>                   An ORDER BY clause to set the order of data returned by the query (e.g.,
-                                              "UniqueUserName DESC") (default: ascending (ASC) order)
-  -p, --properties <properties>               Specify this option for each property to query (e.g., "-p Name -p
-                                              UniqueUserName"
-  -v, --verbose                               Display all class properties and their values
-  -w, --where-condition <where-condition>     A WHERE condition to narrow the scope of data returned by the query,
-                                              including escaped backslashes (e.g.,
-                                              "UniqueUserName='APERTURE\\cave.johnson'" or "UniqueUserName LIKE
-                                              '%cave.johnson%'")
-  -z, --dry-run                               Display the resulting WQL query but do not connect to the specified
-                                              server and execute it
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
-                                              client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  -?, -h, --help                              Show help and usage information
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -n, --name <name>                        A user to search for (returns all users with names containing the
+                                           provided string)
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query
+                                           (e.g., "UniqueUserName DESC") (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p
+                                           UniqueUserName"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to
+                                           connect to (default: the current management point of the client
+                                           running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the
+                                           query, including escaped backslashes (e.g.,
+                                           "UniqueUserName='APERTURE\\cave.johnson'" or "UniqueUserName LIKE
+                                           '%cave.johnson%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the
+                                           specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code
+                                           of the client running SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
 ```
 ### Examples
-Query the current management point for users where the name of the user contains "cave":
+Query the SMS Provider (default: check if the current management point is one) for users where the name of the user contains "cave":
 ```
 .\SharpSCCM.exe get users -n cave
 
@@ -1148,48 +1190,4 @@ UserPrincipalName: cave.johnson@APERTURE.SCI
 WindowsNTDomain: APERTURE
 -----------------------------------
 [+] Completed execution in 00:00:00.8389530
-```
-
----
-
-# get site-info
-### Description
-Get information about the site, including the site server name, from a domain controller via LDAP
-  
-### Requirements
-Permitted security roles:
-  - DOMAIN\Authenticated Users
-
-### Usage
-```
-  SharpSCCM_merged get site-info [options]
-
-Options:
-  -d, --domain <domain>                       The FQDN of the Active Directory domain to get information from (e.g.,
-                                              "aperture.local")
-  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
-                                              to (default: the current management point of the client running
-                                              SharpSCCM)
-  -sc, --site-code <site-code>                The three character site code (e.g., PS1) (default: the site code of the
-                                              client running SharpSCCM)
-  --debug                                     Print debug messages for troubleshooting
-  --no-banner                                 Do not display banner in command output
-  -?, -h, --help                              Show help and usage information
-```
-### Examples
-Query LDAP for principals with Full Control of the System Management container (likely site servers):
-```
-.\SharpSCCM_merged.exe get site-info -d mayyhem.local
-
-  _______ _     _ _______  ______  _____  _______ _______ _______ _______
-  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
-  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |    @_Mayyhem
-
-[!] Found 2 computer account(s) with GenericAll permission on the System Management container:
-
-      MAYYHEM\SITE-SERVER$
-      MAYYHEM\CAS$
-
-[+] These systems are likely to be ConfigMgr site servers
-[+] Completed execution in 00:00:00.2967762
 ```
