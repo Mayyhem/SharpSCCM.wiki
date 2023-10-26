@@ -1,5 +1,5 @@
 # Using the "new" Command Group
-This documentation was last updated on 2/13/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+This documentation was last updated on 10/23/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
 A group of commands that create new objects by contacting a management point via WMI or HTTP(S)
