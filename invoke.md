@@ -1,6 +1,6 @@
 # Using the "invoke" Command Group
 
-This documentation was last updated on 10/26/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+This documentation was last updated on 1/30/24 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
 A group of commands that execute actions on an SMS Provider
@@ -36,7 +36,7 @@ Options:
   Invoke an arbitrary CMPivot query against a collection of clients or a single client via AdminService
     
 ### Requirements
-  - Full Administrator
+  - "Read" and "Run CMPivot" permissions for the "Collections" scope
   - https://learn.microsoft.com/en-us/mem/configmgr/core/servers/manage/cmpivot#permissions
 
 ### Usage
@@ -68,89 +68,45 @@ Options:
   -?, -h, --help                       Show help and usage information
 ```
 ### Examples
-Get members of the local Administrators group from a device with resourceID 16777274
+Get members of the local Administrators group from a device with resourceID 16777226
 ```
-.\SharpSCCM.exe invoke admin-service -q "Administrators" -r 16777274
+.\SharpSCCM.exe invoke admin-service -r 16777226 -q "Administrators" -sms site-sms -d 10
 
   _______ _     _ _______  ______  _____  _______ _______ _______ _______
   |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
-  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |    @_Mayyhem
 
-[+] Querying the local WMI repository for the current management point and site code
-[+] Connecting to \\127.0.0.1\root\CCM
-[+] Current management point: ATLAS.APERTURE.SCI
-[+] Site code: PS1
 [+] Sending query to AdminService
-[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.RunCMPivot"
-[+] OperationId found: 16795661
+[+] URL: "https://site-sms/AdminService/v1.0/Device(16777226)/AdminService.RunCMPivot"
+[+] OperationId found: 16777463
 [+] Attempt 1 of 5: Checking for query operation to complete
-[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795661)"
-[+] 5 seconds until next attempt
+[+] URL: "https://site-sms/AdminService/v1.0/Device(16777226)/AdminService.CMPivotResult(OperationId=16777463)"
+[+] 10 seconds until next attempt
 [+] Attempt 2 of 5: Checking for query operation to complete
-[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795661)"
-[+] 5 seconds until next attempt
-[+] Attempt 3 of 5: Checking for query operation to complete
-[+] URL: "https://ATLAS.APERTURE.SCI/AdminService/v1.0/Device(16777274)/AdminService.CMPivotResult(OperationId=16795661)"
-[+] 5 seconds until next attempt
+[+] URL: "https://site-sms/AdminService/v1.0/Device(16777226)/AdminService.CMPivotResult(OperationId=16777463)"
+[+] 10 seconds until next attempt
 [+] Successfully retrieved results from AdminService
-
----------------- CMPivot data #1 ------------------
-
-ObjectClass                   : User
-
-Name                          : APERTURE\ATLAS$
-
-PrincipalSource               : ActiveDirectory
-
-Device                        : CAVE-JOHNSON-PC
-
---------------------------------------------
----------------- CMPivot data #2 ------------------
-
-ObjectClass                   : User
-
-Name                          : APERTURE\cave.johnson
-
-PrincipalSource               : ActiveDirectory
-
-Device                        : CAVE-JOHNSON-PC
-
---------------------------------------------
----------------- CMPivot data #3 ------------------
-
-ObjectClass                   : Group
-
-Name                          : APERTURE\Domain Admins
-
-PrincipalSource               : ActiveDirectory
-
-Device                        : CAVE-JOHNSON-PC
-
---------------------------------------------
----------------- CMPivot data #4 ------------------
-
-ObjectClass                   : User
-
-Name                          : CAVE-JOHNSON-PC\Administrator
-
-PrincipalSource               : Local
-
-Device                        : CAVE-JOHNSON-PC
-
---------------------------------------------
----------------- CMPivot data #5 ------------------
-
-ObjectClass                   : User
-
-Name                          : CAVE-JOHNSON-PC\cave.johnson
-
-PrincipalSource               : Local
-
-Device                        : CAVE-JOHNSON-PC
-
---------------------------------------------
-
-[+] Completed execution in 00:00:16.0703815
+Device: SITE-SERVER
+ObjectClass: User
+Name: MAYYHEM\CAS$
+PrincipalSource: ActiveDirectory
+----------------------------------------
+Device: SITE-SERVER
+ObjectClass: Group
+Name: MAYYHEM\Domain Admins
+PrincipalSource: ActiveDirectory
+----------------------------------------
+Device: SITE-SERVER
+ObjectClass: User
+Name: MAYYHEM\sccmadmin
+PrincipalSource: ActiveDirectory
+----------------------------------------
+Device: SITE-SERVER
+ObjectClass: User
+Name: SITE-SERVER\Administrator
+PrincipalSource: Local
+----------------------------------------
+[+] Completed execution in 00:00:21.1354974
 ```
 
 Get logon events for the last 8 hours from a specified device and display the output in JSON format:
