@@ -86,6 +86,7 @@ Research is ongoing to add SharpSCCM features to:
 - [CISA Red Team Report Featuring SCCM, by CISA](https://www.cisa.gov/sites/default/files/2023-03/aa23-059a-cisa_red_team_shares_key_findings_to_improve_monitoring_and_hardening_of_networks_1.pdf)
 - [Client Push Installation Abuse, by Matt Nelson (@enigma0x3)](https://twitter.com/enigma0x3/status/962095579068354561?lang=ar-x-fm)
 - [CMLoot, by Tomas Rzepka (@1njected)](https://github.com/1njected/CMLoot)
+- [cmloot, by Andreas Vikerup and Dan Rosenqvist](https://www.shelltrail.com/research/cmloot/)
 - [CMPivot SharpSCCM Support, by Diego Lomellini (@DiLomSec1)](https://github.com/Mayyhem/SharpSCCM/pull/27)
 - [Deobfuscator Implementation in Python by @SkelSec](https://github.com/xpn/sccmwtf/pull/3)
 - [Exploring SCCM by Unobfuscating Network Access Accounts, by Adam Chester (@_xpn_)](https://blog.xpnsec.com/unobfuscating-network-access-accounts/)
