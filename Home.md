@@ -39,7 +39,7 @@ SharpSCCM works from any Windows machine running the SCCM client software and le
 ### Database
 - Require Extended Protection for Authentication (EPA) on the site database (prevents relay to MSSQL)
 - Don't link other databases to your site database, especially with DBA privileges
-- Set strong passwords for DBA accounts that are unique to each site database
+- Set strong passwords for DBA accounts
 
 ### Firewall/Network
 - Block all unnecessary connections to site systems, especially SMB and MSSQL (reduces coercion via SMB and relay to SMB/MSSQL)
