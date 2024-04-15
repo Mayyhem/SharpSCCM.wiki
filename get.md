@@ -18,22 +18,23 @@ Options:
 
 ### Subcommands
 ```
-  applications                  Get information on applications from a management point via WMI
-  classes                       Get a list of WMI classes from a management point
-  class-instances               Get information on WMI class instances from a management point
-  class-properties              Get all properties of a specified WMI class from a management point
-  collections                   Get information on collections from a management point via WMI
-  collection-members            Get the members of a specified collection from a management point via WMI
-  collection-rules              Get the rules that are evaluated to add members to a collection from a management point
-  deployments                   Get information on deployments from a management point via WMI
-  devices                       Get information on devices from a management point via WMI
-  primary-users                 Get information on primary users set for devices from a management point via WMI
+  admins                        Get information on SCCM administrators from an SMS Provider via WMI
+  applications                  Get information on applications from an SMS Provider via WMI
+  classes                       Get a list of WMI classes from an SMS Provider
+  class-instances               Get information on WMI class instances from an SMS Provider
+  class-properties              Get all properties of a specified WMI class from an SMS Provider
+  collections                   Get information on collections from an SMS Provider via WMI
+  collection-members            Get the members of a specified collection from an SMS Provider via WMI
+  collection-rules              Get the rules that are evaluated to add members to a collection from an SMS Provider via WMI
+  deployments                   Get information on deployments from an SMS Provider via WMI
+  devices                       Get information on devices from an SMS Provider via WMI
+  primary-users                 Get information on primary users set for devices from an SMS Provider via WMI
   resource-id                   Get the resourceID for a username or device from an SMS Provider via WMI
   naa, secrets                  Request the machine policy from a management point via HTTP to obtain credentials for network access accounts, collection variables, and task sequences
   site-info                     Get information about the site, including the site server name, from a domain controller via LDAP
-  site-push-settings            Get automatic client push installation settings from a management point via WMI
+  site-push-settings            Get automatic client push installation settings from an SMS Provider via WMI
   software                      Query a management point for distribution point content locations
-  users                         Get information on users from a management point via WMI
+  users                         Get information on users from an SMS Provider via WMI
 ```
 
 ---
