@@ -39,7 +39,7 @@ Options:
 
 ---
 
-# get classes
+# get admins
 
 ### Description
 Get information on SCCM administrators and security roles from an SMS Provider via WMI
