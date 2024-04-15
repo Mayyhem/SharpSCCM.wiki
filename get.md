@@ -1,5 +1,5 @@
 # Using the "get" Command Group
-This documentation was last updated on 10/26/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+This documentation was last updated on 4/15/24 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
 A group of commands that fetch objects from SMS Providers via WMI, management points via HTTP(S), or domain controllers via LDAP
@@ -18,7 +18,7 @@ Options:
 
 ### Subcommands
 ```
-  admins                        Get information on SCCM administrators from an SMS Provider via WMI
+  admins                        Get information on SCCM administrators and security roles from an SMS Provider via WMI
   applications                  Get information on applications from an SMS Provider via WMI
   classes                       Get a list of WMI classes from an SMS Provider
   class-instances               Get information on WMI class instances from an SMS Provider
@@ -35,6 +35,74 @@ Options:
   site-push-settings            Get automatic client push installation settings from an SMS Provider via WMI
   software                      Query a management point for distribution point content locations
   users                         Get information on users from an SMS Provider via WMI
+```
+
+---
+
+# get classes
+
+### Description
+Get information on SCCM administrators and security roles from an SMS Provider via WMI
+
+### Requirements
+Permitted security roles:
+  - Any (SMS Admins local group)
+
+### Usage
+```
+SharpSCCM get admins [options]
+
+Options:
+  -c, --count                              Returns the number of rows that match the specified criteria
+  -i, --id <id>                            A string to search for in collection CollectionIDs (returns all collections where the
+                                           CollectionID contains the provided string)
+  -n, --name <name>                        A string to search for in collection names (returns all collections where the collections
+                                           name contains the provided string)
+  -o, --order-by <order-by>                An ORDER BY clause to set the order of data returned by the query (e.g., "Name DESC")
+                                           (default: ascending (ASC) order)
+  -p, --properties <properties>            Specify this option for each property to query (e.g., "-p Name -p MemberCount"
+  -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to connect to (default: the
+                                           current management point of the client running SharpSCCM)
+  -v, --verbose                            Display all class properties and their values
+  -w, --where-condition <where-condition>  A WHERE condition to narrow the scope of data returned by the query (e.g.,
+                                           "Name='collection0'" or "Name LIKE '%collection%'")
+  -z, --dry-run                            Display the resulting WQL query but do not connect to the specified server and execute it
+  -sc, --site-code <site-code>             The three character site code (e.g., PS1) (default: the site code of the client running
+                                           SharpSCCM)
+  --debug                                  Print debug messages for troubleshooting
+  --no-banner                              Do not display banner in command output
+  -?, -h, --help                           Show help and usage information
+```
+
+### Examples
+Query the SMS Provider for the list of SCCM administrators:
+```
+.\SharpSCCM.exe get admins -sms localhost -sc cas
+
+  _______ _     _ _______  ______  _____  _______ _______ _______ _______
+  |______ |_____| |_____| |_____/ |_____] |______ |       |       |  |  |
+  ______| |     | |     | |    \_ |       ______| |______ |______ |  |  |    @_Mayyhem
+
+[+] Connecting to \\localhost\root\SMS\site_cas
+[+] Executing WQL query: SELECT AdminID,AdminSid,DisplayName,LogonName,RoleNames,SourceSite FROM SMS_Admin
+-----------------------------------
+SMS_Admin
+-----------------------------------
+AdminID: 16777217
+AdminSid: S-1-5-21-622943703-4251214699-2177406285-1108
+DisplayName: SCCM Admin
+LogonName: MAYYHEM\sccmadmin
+RoleNames: Full Administrator
+SourceSite: PS1
+-----------------------------------
+AdminID: 16777241
+AdminSid: S-1-5-21-622943703-4251214699-2177406285-1112
+DisplayName: Low Priv
+LogonName: MAYYHEM\lowpriv
+RoleNames: Read-only Analyst, CMPivot Administrator
+SourceSite: ps1
+-----------------------------------
+[+] Completed execution in 00:00:00.6232182
 ```
 
 ---
