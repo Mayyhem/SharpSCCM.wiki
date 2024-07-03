@@ -1,6 +1,6 @@
 # Using the "exec" Command
 
-This documentation was last updated on 10/26/23 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+This documentation was last updated on 7/3/24 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
 Execute a command, binary, or script on a client or request NTLM authentication from a client
@@ -15,7 +15,7 @@ Permitted security roles:
 SharpSCCM exec [options]
 
 Options:
-  -d, --device <device>                    The ResourceName of the device to execute a command, binary, or script on or
+  -d, --device <device>                    The ResourceName of the device to execute a command, binary, or script on or 
                                            receive NTLM authentication from
   -i, --collection-id <collection-id>      The CollectionID of the device or user collection to execute a command,
                                            binary, or script on or receive NTLM authentication from
@@ -27,7 +27,7 @@ Options:
   -r, --relay-server <relay-server>        The NetBIOS name, IP address, or if WebClient is enabled on the targeted
                                            client device, the IP address and port (e.g., "192.168.1.1@8080") of the
                                            relay/capture server (default: the machine running SharpSCCM)
-  -rid, --resource-id <resource-id>        The unique ResourceID of the device or user to execute a command, binary, or
+  -rid, --resource-id <resource-id>        The unique ResourceID of the device or user to execute a command, binary, or 
                                            script on or receive NTLM authentication from
   -s, --run-as-system                      Execute the application in the SYSTEM context (default: logged on user)
   -t, --collection-type <device|user>      The type of the collection ("device" or "user")
@@ -38,7 +38,8 @@ Options:
   -sms, --sms-provider <sms-provider>      The IP address, FQDN, or NetBIOS name of the SMS Provider to connect to
                                            (default: the current management point of the client running SharpSCCM)
   -w, --wait-time <wait-time>              The time (in seconds) to wait for the deployment to execute before cleaning
-                                           up (default: 120)
+                                           up (default: 300) [default: 300]
+  -dir, --working-dir <working-dir>        The working directory to execute a command, binary, or script from
   --debug                                  Print debug messages for troubleshooting
   --no-banner                              Do not display banner in command output
   -?, -h, --help                           Show help and usage information
