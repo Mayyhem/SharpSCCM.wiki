@@ -1,6 +1,6 @@
 # Using the "invoke" Command Group
 
-This documentation was last updated on 1/30/24 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
+This documentation was last updated on 7/3/24 by Chris Thompson (@_Mayyhem). Please refer to the output of the `--help` option for each command for the most up-to-date usage information.
 
 ### Description
 A group of commands that execute actions on an SMS Provider
