@@ -10,14 +10,16 @@ A group of commands that execute actions on an SMS Provider
 SharpSCCM invoke [command] [options]
 
 Options:
-  -sms, --sms-provider <sms-provider>  The IP address, FQDN, or NetBIOS name of the SMS Provider to connect
-                                       to (default: the current management point of the client running
-                                       SharpSCCM)
-  -sc, --site-code <site-code>         The three character site code (e.g., "PS1") (default: the site code
-                                       of the client running SharpSCCM)
-  --debug                              Print debug messages for troubleshooting
-  --no-banner                          Do not display banner in command output
-  -?, -h, --help                       Show help and usage information
+  -mp, --management-point <management-point>  The IP address, FQDN, or NetBIOS name of the management point to connect
+                                              to (default: the current management point of the client running
+                                              SharpSCCM)
+  -sms, --sms-provider <sms-provider>         The IP address, FQDN, or NetBIOS name of the SMS Provider to connect to
+                                              (default: the current management point of the client running SharpSCCM)
+  -sc, --site-code <site-code>                The three character site code (e.g., "PS1") (default: the site code of
+                                              the client running SharpSCCM)
+  --debug                                     Print debug messages for troubleshooting
+  --no-banner                                 Do not display banner in command output
+  -?, -h, --help                              Show help and usage information
 ```
 
 ### Subcommands
